@@ -444,7 +444,7 @@
             <h3><a href="https://github.com/fgutep/ORCA-Board" target="_blank" rel="noopener">ORCA &amp; KRILL</a></h3>
             <p class="standfirst">Every robot project rebuilds its power circuit. We built one to keep.</p>
             <p><strong>ORCA</strong> (Open Robotics Control Architecture) is an open-hardware board pair for ROS 2 robots: a control board that runs as a native ROS 2 node over USB or Wi-Fi, and a power board that feeds it.</p>
-            <p><strong>I designed the power board, KRILL</strong> (Kinetic Robot Interface for LiPo Loads): a 4-layer, 2 oz copper four-switch buck-boost around an LM5175 controller (<a class="ref" href="#fig-krill">Fig. 2</a>). Two switch legs share one 4.7 µH inductor, so the output, set anywhere from 6.8 to 25 V, holds steady whether the 6–25.2 V pack sits above or below it. A current-mode loop running at 350 kHz senses the inductor current through a 5 mΩ shunt. I simulated it in LTspice across operating corners and routed it by hand in KiCad.</p>
+            <p><strong>I designed the power board, KRILL</strong> (Kinetic Robot Interface for LiPo Loads): a 4-layer, 2 oz copper four-switch buck-boost around an LM5175 controller (<a class="ref" href="#fig-krill">Fig. 2</a>). Two switch legs share one 4.7 µH inductor, so the output, set anywhere from 7.2 to 25 V, holds steady whether the 6–25.2 V pack sits above or below it. A current-mode loop running at 350 kHz senses the inductor current through a 5 mΩ shunt. I simulated it in LTspice across operating corners and routed it by hand in KiCad.</p>
             <p>On the bench it held 125 W at 25 V, ran 10 minutes at 5 A without cutting out, and drove two Faulhaber motors at 12 V while its input swept from 8 to 24 V. The control board (ESP32-S3, BNO085 IMU, servo drivers, CAN bus) was designed by the rest of the team.</p>
             <p class="byline">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a> and <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a> · MIT licensed</p>
           </div>
@@ -455,6 +455,7 @@
             <li><span>Topology</span><span>Four-switch buck-boost</span></li>
             <li><span>Controller</span><span>LM5175</span></li>
             <li><span>Input</span><span>2S–6S LiPo</span></li>
+            <li><span>Current</span><span>8.4 A cont. / 15 A peak</span></li>
             <li><span>Stack-up</span><span>4 layers, 2 oz</span></li>
           </ul>
           <figure class="side-fig fill-fig" id="fig-krill-board"><div class="frame"><button data-full="img/krill-board.webp"><img src="img/krill-board.webp" loading="lazy" width="1400" height="960" alt="Top view of the KRILL power board with XT60 connectors, inductor, MOSFETs and the LM5175 controller"></button></div><figcaption><b>Fig. 1</b>KRILL, assembled: four switches, one inductor, one controller.</figcaption></figure>
