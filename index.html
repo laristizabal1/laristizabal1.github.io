@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luis Aristizabal — Power electronics, built and measured</title>
+<title>Luis Aristizabal | Power electronics, built and measured</title>
 <meta name="description" content="Luis Aristizabal: Electrical and Electronic Engineering student at Universidad de los Andes. Power electronics, embedded systems, distributed control and IEEE PES.">
-<meta property="og:title" content="Luis Aristizabal — Power electronics, built and measured">
+<meta property="og:title" content="Luis Aristizabal | Power electronics, built and measured">
 <meta property="og:description" content="Converters, a PV emulator and distributed EV charging, with the bench data behind them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://laristizabal1.github.io/">
@@ -14,6 +14,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#133a6b">
+<link rel="canonical" href="https://laristizabal1.github.io/">
+<link rel="alternate" hreflang="en" href="https://laristizabal1.github.io/">
+<link rel="alternate" hreflang="es" href="https://laristizabal1.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://laristizabal1.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23133a6b'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='17' fill='%23f3f4f0' text-anchor='middle'%3ELA%3C/text%3E%3Ccircle cx='25' cy='8' r='2.5' fill='%23b8322a'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -60,6 +64,8 @@
   .mast nav { display: flex; gap: 30px; font-size: 14px; }
   .mast nav a { text-decoration: none; color: var(--ink-2); }
   .mast nav a:hover { color: var(--blue-2); }
+  .mast nav .lang { color: var(--blue); font-weight: 600; border-left: 1px solid var(--rule); padding-left: 30px; }
+  .mast nav .sm { display: none; }
 
   /* Hero */
   .hero { padding: 96px 0 80px; }
@@ -140,8 +146,8 @@
   .p-pv .frame img { object-fit: contain; }
   .award-photo { margin: 0; }
   .award-photo .frame { border: 1px solid var(--blue); padding: 6px; background: #fff; box-shadow: 4px 4px 0 rgba(19,58,107,.12); }
-  .award-photo img { width: 100%; height: auto; aspect-ratio: 899 / 562; object-fit: cover; }
-  .award-photo button { all: unset; display: block; cursor: zoom-in; }
+  .award-photo img { width: 100%; height: auto; object-fit: cover; }
+  .award-photo button { all: unset; display: block; width: 100%; cursor: zoom-in; }
   .award-photo button:focus-visible { outline: 2px solid var(--blue-2); }
   .award-photo figcaption { font: italic 400 14.5px/1.45 var(--serif); color: var(--ink-3); padding-top: 10px; font-variation-settings: "wdth" 100; }
   .award-photo figcaption b { font: 700 13px var(--mono); color: var(--blue); font-style: normal; margin-right: 8px; font-variation-settings: "wdth" 104; }
@@ -365,7 +371,7 @@
   @media (max-width: 720px) {
     body { font-size: 16px; }
     .wrap { padding: 0 20px; }
-    .mast nav { gap: 16px; font-size: 13px; } .mast nav .opt { display: none; }
+    .mast nav { gap: 14px; font-size: 13px; } .mast nav .opt, .mast nav .lg { display: none; } .mast nav .sm { display: inline; } .mast nav .lang { padding-left: 14px; }
     .hero { padding: 56px 0 48px; }
     section { padding: 60px 0; }
     .index { grid-template-columns: 1fr 1fr; }
@@ -395,8 +401,9 @@
       <a href="#work">Work</a>
       <a href="#community">Community</a>
       <a class="opt" href="#skills">Toolkit</a>
-      <a href="#contact">Contact</a>
+      <a class="opt" href="#contact">Contact</a>
       <a href="Luis-Aristizabal-CV.pdf">CV</a>
+      <a class="lang" id="lang" href="es/index.html" hreflang="es" lang="es" aria-label="Español: ver esta página en español"><span class="lg">Español</span><span class="sm">ES</span></a>
     </nav>
   </div>
 </header>
@@ -445,11 +452,11 @@
         <div class="deck">
           <div>
             <h3><a href="https://github.com/fgutep/ORCA-Board" target="_blank" rel="noopener">ORCA &amp; KRILL</a></h3>
-            <p class="standfirst">Every robot project rebuilds its power circuit. We built one to keep.</p>
+            <p class="standfirst">Every robot project rebuilds its power circuit from scratch, so we built one that can be reused.</p>
             <p><strong>ORCA</strong> (Open Robotics Control Architecture) is an open-hardware board pair for ROS 2 robots: a control board that runs as a native ROS 2 node over USB or Wi-Fi, and a power board that feeds it.</p>
             <p><strong>I designed the power board, KRILL</strong> (Kinetic Robot Interface for LiPo Loads): a 4-layer four-switch buck-boost around an LM5175 controller (<a class="ref" href="#fig-krill">Fig. 2</a>). Two switch legs share one 4.7 µH inductor, so the output, set anywhere from 7.2 to 25 V, can sit above or below the voltage of the 6–25.2 V pack. A current-mode loop running at 350 kHz senses the inductor current through a 5 mΩ shunt. I simulated it in LTspice across operating corners and routed it by hand in KiCad.</p>
             <p>On the bench it delivered 125 W at 25 V, ran 10 minutes at 5 A without cutting out, and drove two Faulhaber motors at 12 V while its input swept from 8 to 24 V.</p>
-            <p>The tests also found its limit. When input and output voltages are close, the converter stops switching: at about 4.8 A from 12 to 12 V, and between 2.75 and 3 A from 22.2 to 25 V. Our working hypothesis is noisy current sensing in that transition zone.</p>
+            <p>The tests also found a limit: when input and output voltages are close, the converter stops switching. That happens at about 4.8 A from 12 to 12 V, and between 2.75 and 3 A from 22.2 to 25 V. Our working hypothesis is noisy current sensing in that transition zone.</p>
             <p>The control board (ESP32-S3, BNO085 IMU, servo drivers, CAN bus) was a team design.</p>
             <p class="byline">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a> and <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a> · MIT licensed</p>
           </div>
@@ -465,7 +472,7 @@
             <li><span>Current, tested</span><span>5 A for 10 min</span></li>
             <li><span>Stack-up</span><span>4 layers</span></li>
           </ul>
-          <figure class="side-fig fill-fig" id="fig-krill-board"><div class="frame"><button data-full="img/krill-board.webp"><img src="img/krill-board.webp" loading="lazy" width="1400" height="960" alt="Top view of the KRILL power board with XT60 connectors, inductor, MOSFETs and the LM5175 controller"></button></div><figcaption><b>Fig. 1</b>KRILL, assembled: four switches, one inductor, one controller.</figcaption></figure>
+          <figure class="side-fig fill-fig" id="fig-krill-board"><div class="frame"><button data-full="img/krill-board.webp"><img src="img/krill-board.webp" loading="lazy" width="1400" height="960" alt="Top view of the KRILL power board with XT60 connectors, inductor, MOSFETs and the LM5175 controller"></button></div><figcaption><b>Fig. 1</b>The assembled KRILL board.</figcaption></figure>
           </div>
         </div>
         <figure class="infig" id="fig-krill"><div class="sheet"><button data-full="img/krill-topology.svg" aria-label="Enlarge the KRILL topology diagram"><img src="img/krill-topology.svg" loading="lazy" width="1131" height="620" alt="Schematic of KRILL: input capacitor, buck leg Q1/Q2, 4.7 µH inductor, boost leg Q3/Q4, 5 milliohm current-sense resistor, output filter and feedback divider to the load; below, the LM5175 controller with gate drivers, current sensing, type II compensator and a PWM modulator that switches between buck, buck-boost and boost"></button></div><figcaption><b>Fig. 2</b>KRILL topology. Top: the four-switch power stage and output filter. Bottom: the LM5175 current-mode controller, whose modulator moves between buck, buck-boost and boost as the battery drains.</figcaption></figure>
@@ -483,7 +490,7 @@
             <h3><a href="https://github.com/laristizabal1/PV-Emulator" target="_blank" rel="noopener">PV Array Emulator</a></h3>
             <p class="standfirst">When you test a power device on an emulator, does the result describe the device or the emulator?</p>
             <p>A traceable photovoltaic array emulator built around a programmable DC power supply (EA-PS 10060-170) and controlled from Python. It pulls georeferenced climate data (NASA POWER API), estimates irradiance and cell temperature, and computes the I-V curve with one of three models chosen at run time: simplified, single-diode or two-diode. An optional Modbus TCP bridge hands every measurement to a SCADA system.</p>
-            <p>We emulated a 100 W module and tested it against two very different devices: a programmable electronic load and a commercial grid-tie microinverter running its own MPPT. Characterized on its own, the emulated curve follows the model through the knee to open circuit, landing 4.3 % below the model's maximum power (<a class="ref" href="#fig-pv-iv">Fig. 5</a>). Coupled to the microinverter over a full day, the three models become indistinguishable at the terminals and steady-state tracking reaches about 94 % (<a class="ref" href="#fig-pv-day">Fig. 6</a>). The lesson of the paper: a coupled metric describes the source and the device together, not the model.</p>
+            <p>We emulated a 100 W module and tested it against two devices: a programmable electronic load and a commercial grid-tie microinverter running its own MPPT. Characterized on its own, the emulated curve follows the model through the knee to open circuit, landing 4.3 % below the model's maximum power (<a class="ref" href="#fig-pv-iv">Fig. 5</a>). Coupled to the microinverter over a full day, the three models become indistinguishable at the terminals and steady-state tracking reaches about 94 % (<a class="ref" href="#fig-pv-day">Fig. 6</a>). The paper concludes that a coupled metric describes the source and the device together, not the model.</p>
             <p class="byline">With <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a> and S. Fonseca. First-author paper: “A Traceable Photovoltaic Array Emulator Based on a Programmable DC Power Supply for DC Microgrids”, IEEE SPEC 2026, Cartagena.</p>
           </div>
           <div class="side">
@@ -500,7 +507,7 @@
         </div>
         <div class="plates p-pv">
           <div class="chain grid-bp">
-            <h4>From the weather to the record</h4>
+            <h4>How a setpoint is computed and recorded</h4>
             <ol>
               <li><b>Climate data</b><span>Irradiance and temperature for the site, from NASA POWER</span></li>
               <li><b>PV model</b><span>I-V curve: simplified, single-diode or two-diode</span></li>
@@ -519,7 +526,7 @@
         <div class="deck">
           <div>
             <h3><a href="https://github.com/laristizabal1/EV-Charging-GT" target="_blank" rel="noopener">Charging a fleet with no one in charge</a></h3>
-            <p class="standfirst">Ten cars, one transformer and no central coordinator. How close can they get to the optimum on their own?</p>
+            <p class="standfirst">How close to the optimum can ten cars get when they share one transformer and have no central coordinator?</p>
             <p>Each electric vehicle is modelled as a population in a generalized Nash equilibrium population game. A Lagrangian payoff mechanism puts a price on the shared transformer capacity, and each car revises its own charging schedule against that price, so no one solves the fleet's problem centrally.</p>
             <p>We compared it with uncoordinated charging, centralized model predictive control (6-hour receding horizon) and the centralized optimum (a convex QP in CasADi + IPOPT) across three congestion scenarios. Left alone, the fleet blows through the transformer limit: in the evening-rush scenario 80 % of the cars arrive at 18:00 and demand peaks at 39 kW on a 22 kW limit (<a class="ref" href="#fig-ev-peaks">Fig. 7</a>, <a class="ref" href="#fig-ev">Fig. 8</a>). The distributed version, running online with the same 6-hour horizon as MPC, stays under the limit and lands within 5 % of the optimum, practically tied with centralized MPC (<a class="ref" href="#tab-ev">Table 1</a>).</p>
             <p class="byline">With Juan José Rincón Perico · built on the <em>popgames</em> toolbox · poster submitted to the IEEE TEC Virtual Poster Competition 2026 · <a href="https://github.com/laristizabal1/EV-Charging-GT" target="_blank" rel="noopener">Code</a></p>
@@ -564,7 +571,7 @@
             <h3>RASTRO</h3>
             <p class="standfirst">If a motorcycle is stolen, its owner should be able to see where it is and stop it, without putting anyone at risk.</p>
             <p>A tracking and immobilization device for motorcycles, built for the Electronics Workshop course. A hidden 4G and GPS tracker reports where the bike is, how fast it is moving and how much battery it has left. The owner follows it live from any browser and can stop it remotely (<a class="ref" href="#fig-rastro">Fig. 10</a>).</p>
-            <p>The remote stop is designed to be safe. The bike is only cut once it is below 5 km/h, the tracker confirms to the owner after it has acted, and the bike stays stopped even if someone disconnects the battery.</p>
+            <p>For safety, the remote stop only cuts the bike once it is below 5 km/h. The tracker confirms to the owner after it has acted, and the bike stays stopped even if someone disconnects the battery.</p>
             <p>We tested it on the street with a prepaid SIM: the tracker reported over 4G and got a GPS fix in about a minute under open sky.</p>
             <p class="byline">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a> and <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a></p>
           </div>
@@ -579,7 +586,7 @@
           <figure class="award-photo fill-fig"><div class="frame"><button data-full="img/rastro-award.webp"><img src="img/rastro-award.webp" loading="lazy" width="899" height="562" alt="Four people on stage holding certificates in front of the Semana de la Innovación screen at Universidad de los Andes"></button></div><figcaption><b>Fig. 9</b>Receiving the award at Semana de la Innovación.</figcaption></figure>
           </div>
         </div>
-        <figure class="infig" id="fig-rastro"><div class="sheet"><button data-full="img/rastro-how-it-works.svg" aria-label="Enlarge the RASTRO overview"><img src="img/rastro-how-it-works.svg" loading="lazy" width="636" height="315" alt="How RASTRO works: a hidden tracker on the bike sends position, speed and battery to the RASTRO service, which shows a live map and status to the owner on a phone; the owner sends an order to immobilize, which reaches the bike; the bike is only stopped below 5 km/h, confirms to the owner, and stays stopped if the battery is disconnected"></button></div><figcaption><b>Fig. 10</b>How RASTRO works for its owner: the bike reports, the owner watches, and a remote stop waits until the bike is safe to stop.</figcaption></figure>
+        <figure class="infig" id="fig-rastro"><div class="sheet"><button data-full="img/rastro-how-it-works.svg" aria-label="Enlarge the RASTRO overview"><img src="img/rastro-how-it-works.svg" loading="lazy" width="636" height="315" alt="How RASTRO works: a hidden tracker on the bike sends position, speed and battery to the RASTRO service, which shows a live map and status to the owner on a phone; the owner sends an order to immobilize, which reaches the bike; the bike is only stopped below 5 km/h, confirms to the owner, and stays stopped if the battery is disconnected"></button></div><figcaption><b>Fig. 10</b>How RASTRO works for its owner. A remote stop waits until the bike is safe to stop.</figcaption></figure>
       </article>
 
       <div class="more-head"><h3>More <em>projects</em></h3><span class="label">Course and team work</span></div>
@@ -619,7 +626,7 @@
       <div class="story">
         <div class="head"><div><span class="label">IEEE PES · Uniandes student chapter</span>
           <h3>Bringing the power sector to campus</h3></div>
-          <p>As Vice Chair of the Power &amp; Energy Society chapter (Treasurer before that): industry talks, technical visits and info sessions, joint activities with the Power Electronics Society chapter, and organizing the PEPQA 2025 Energy Congress.</p></div>
+          <p>As Vice Chair of the Power &amp; Energy Society chapter, and Treasurer before that, I help organize industry talks, technical visits and info sessions, along with joint activities with the Power Electronics Society chapter. I was also one of the organizers of the PEPQA 2025 Energy Congress.</p></div>
         <div class="plates row">
           <figure style="--ar:1.3333"><div class="frame"><button data-full="img/pes-abb-talk.webp"><img src="img/pes-abb-talk.webp" loading="lazy" width="1600" height="1200" alt="Group photo after an ABB talk on digital substations"></button></div><figcaption>After an industry talk on digital substations.</figcaption></figure>
           <figure style="--ar:1.3333"><div class="frame"><button data-full="img/pes-plant-visit.webp"><img src="img/pes-plant-visit.webp" loading="lazy" width="1600" height="1204" alt="Chapter members in hard hats inside a power plant turbine hall"></button></div><figcaption>A technical visit to a power plant.</figcaption></figure>
@@ -643,11 +650,11 @@
         <h3>Teaching assistant</h3>
         <dl class="ta">
           <div><dt>Power Systems Workshop<span>Aug 2026 to Dec 2026</span></dt>
-            <dd><b>Laboratory validation of power systems.</b> I supported the teams on two projects: a 48 V DC microgrid, validated with controller hardware-in-the-loop and supervised through SCADA/HMI, and a low-cost phasor measurement unit under IEEE C37.118. I helped them condition and process signals, program in Python and check their results against numerical criteria.</dd></div>
+            <dd>I supported the teams on two projects: a 48 V DC microgrid, validated with controller hardware-in-the-loop and supervised through SCADA/HMI, and a low-cost phasor measurement unit under IEEE C37.118. I helped them condition and process signals, program in Python and check their results against numerical criteria.</dd></div>
           <div><dt>Proyecto Retos<span>Aug 2025 to present</span></dt>
-            <dd><b>First hardware projects.</b> In the introductory course for Electrical and Electronic Engineering, I mentor first-semester teams as they build their first prototypes with microcontrollers, and I write the instructional guides they work from.</dd></div>
+            <dd>In the introductory course for Electrical and Electronic Engineering, I mentor first-semester teams as they build their first prototypes with microcontrollers, and I write the instructional guides they work from.</dd></div>
           <div><dt>Materials for Electrical and Electronic Engineering<span>Jan 2025 to Jun 2026</span></dt>
-            <dd><b>Materials testing and coursework.</b> I ran ASTM D790 bending and D638 tensile tests on PCB substrates (FR4 and RT/duroid 5880) on an Instron 3367, and wrote the Python scripts for the stress-strain analysis. I also prepared a Granta EduPack guide, graded and held office hours.</dd></div>
+            <dd>I ran ASTM D790 bending and D638 tensile tests on PCB substrates (FR4 and RT/duroid 5880) on an Instron 3367, and wrote the Python scripts for the stress-strain analysis. I also prepared a Granta EduPack guide, graded and held office hours.</dd></div>
         </dl>
       </div>
     </div>
@@ -656,7 +663,7 @@
   <div class="wrap" style="padding-top:72px"><div class="trace" aria-hidden="true"><svg viewBox="0 0 1200 28" preserveAspectRatio="none"><path pathLength="1" d="M10 14 H380 L394 4 H560 L574 14 H820 L834 24 H1190" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><i></i><i></i></div></div>
   <section id="skills" style="padding-top:56px">
     <div class="wrap">
-      <div class="s-head"><h2>Tool<em>kit</em></h2><span class="label">From converter to optimizer</span></div>
+      <div class="s-head"><h2>Tool<em>kit</em></h2></div>
       <div class="skills">
         <div class="skill"><h3>Power</h3><ul><li>DC-DC converters</li><li>DC microgrids</li><li>LTspice · Typhoon HIL</li><li>SCPI instruments</li></ul></div>
         <div class="skill"><h3>Embedded</h3><ul><li>ESP32 · C/C++</li><li>State machines</li><li>IMU &amp; sensor fusion</li><li>ESP-NOW · Wi-Fi</li></ul></div>
@@ -690,6 +697,12 @@
     bc.textContent = b.closest('figure').querySelector('figcaption')?.textContent || ''; box.showModal();
   }));
   box.addEventListener('click', () => box.close());
+  // Language switch: open the other version at the part of the page being read
+  const lang = document.getElementById('lang'), other = lang.getAttribute('href');
+  lang.addEventListener('click', () => {
+    const here = [...document.querySelectorAll('section[id], article[id]')].filter(e => e.getBoundingClientRect().top < innerHeight / 2).pop();
+    lang.setAttribute('href', other + (here ? '#' + here.id : ''));
+  });
 </script>
 
 <script>
