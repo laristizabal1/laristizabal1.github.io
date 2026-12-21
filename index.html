@@ -344,6 +344,11 @@
   .chain li b { display: block; font-size: 16px; font-weight: 600; color: #fff; }
   .chain blockquote { margin: 0; padding-top: 16px; border-top: 1px solid rgba(232,240,251,.35); font: italic 300 17px/1.4 var(--serif); color: var(--on-blue); }
   .chain cite { display: block; margin-top: 6px; font: 400 13px var(--sans); color: var(--on-blue-2); }
+  .ta { margin: 14px 0 0; }
+  .ta > div { display: grid; grid-template-columns: 1fr 2fr; gap: 8px 56px; padding: 22px 0; border-top: 1px solid rgba(232,240,251,.2); }
+  .ta dt { font: 400 23px/1.2 var(--serif); font-variation-settings: "wdth" 80; color: var(--on-blue); }
+  .ta dt span { display: block; margin-top: 6px; font: 400 14px var(--sans); font-variation-settings: "wdth" 100; color: var(--cyan); }
+  .ta dd { margin: 0; color: var(--on-blue-2); } .ta dd b { color: var(--on-blue); font-weight: 600; }
   .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 36px; }
   .duo h3 { margin-top: 0; } .duo .plates { margin: 22px 0 0; gap: 0; } .duo .frame { aspect-ratio: 3 / 2; }
   dialog .x { display: block; margin: 0 0 10px auto; font: 600 15px var(--sans); color: var(--ink); background: none; border: 1px solid var(--ink); padding: 8px 14px; cursor: pointer; }
@@ -374,7 +379,7 @@
     .infig { grid-column: 1; } .infig .sheet { padding: 10px; } .gap { font-size: 13px; } .gap thead th { font-size: 12px; } .gap th, .gap td { padding-right: 8px; } .ev-panels { grid-template-columns: 1fr; }
   }
   @media (max-width: 720px) {
-    .row { flex-wrap: wrap; } .row > figure { flex: 1 1 100%; } .r-orca > figure + figure { flex: 1 1 40%; } .duo, .toc a { grid-template-columns: 1fr; } .toc a { gap: 2px; } .toc i { text-align: left; }
+    .row { flex-wrap: wrap; } .row > figure { flex: 1 1 100%; } .r-orca > figure + figure { flex: 1 1 40%; } .duo, .toc a, .ta > div { grid-template-columns: 1fr; } .toc a { gap: 2px; } .toc i { text-align: left; }
     .p-pv { grid-template-columns: minmax(0, 1fr); } .p-pv .chain { margin-bottom: 18px; } .skills { grid-template-columns: 1fr 1fr; gap: 28px 24px; } .skill, .skill + .skill { margin: 0; padding: 0; border: 0; }
     .feature { padding: 44px 0; } .story { padding: 40px 0; } .p-pv .chain, .p-pv .frame, .p-pv figcaption { grid-area: auto; } .chain { padding: 28px 24px; }
     .story .head { grid-template-columns: 1fr; gap: 14px; }
@@ -592,10 +597,10 @@
           <p>A Mitsubishi i-MiEV on the road to Choachí (632 m climb): motor torque decoded from the raw CAN log and checked against dynamometer tests, then a full energy balance. Drivetrain efficiency: 86 % in traction, 82 % in regeneration.</p>
         </div>
         <div class="mp">
-          <span class="label">Energy optimization · with S. Moya and Y. Azcárate</span>
-          <h4>How much reservoir does pumped hydro need?</h4>
-          <p class="mp-k"><b>~75 %</b> of the storage value from a quarter of the reservoir</p>
-          <p>Hourly optimal dispatch of PV, wind and four reversible pumped-storage units over 36 scenarios of reservoir size and PV power. At 1,720 MW of PV, curtailment is set by pump power and export, not by volume.</p>
+          <span class="label">Control · Dynamical Systems course</span>
+          <h4>A solar tracker modelled from its own data</h4>
+          <p class="mp-k"><b>2 axes</b> steered by light sensors</p>
+          <p>I built the tracker around an ESP32 with photoresistor feedback, from the circuit to the firmware. I then identified its transfer function from measured input and output data in MATLAB and checked the closed-loop step response in Simulink.</p>
         </div>
         <div class="mp">
           <span class="label">Wearable · team project</span>
@@ -635,8 +640,15 @@
       </div>
 
       <div class="story">
-        <div class="head"><h3>Teaching assistant</h3>
-          <p>Power Systems Workshop, since August 2026: a phasor measurement unit under IEEE C37.118 and a 48 V DC microgrid validated with controller hardware-in-the-loop. Proyecto Retos, since 2025: mentoring students on their first embedded projects. Materials for Electrical and Electronic Engineering, 2025 to 2026.</p></div>
+        <h3>Teaching assistant</h3>
+        <dl class="ta">
+          <div><dt>Power Systems Workshop<span>Aug 2026 to present</span></dt>
+            <dd><b>Laboratory validation of power systems.</b> I support the teams on two projects: a 48 V DC microgrid, validated with controller hardware-in-the-loop and supervised through SCADA/HMI, and a low-cost phasor measurement unit under IEEE C37.118. I help them condition and process signals, program in Python and check their results against numerical criteria.</dd></div>
+          <div><dt>Proyecto Retos<span>Aug 2025 to present</span></dt>
+            <dd><b>First hardware projects.</b> In the introductory course for Electrical and Electronic Engineering, I mentor first-semester teams as they build their first prototypes with microcontrollers, and I write the instructional guides they work from.</dd></div>
+          <div><dt>Materials for Electrical and Electronic Engineering<span>Jan 2025 to Jun 2026</span></dt>
+            <dd><b>Materials testing and coursework.</b> I ran ASTM D790 bending and D638 tensile tests on PCB substrates (FR4 and RT/duroid 5880) on an Instron 3367, and wrote the Python scripts for the stress-strain analysis. I also prepared a Granta EduPack guide, graded and held office hours.</dd></div>
+        </dl>
       </div>
     </div>
   </section>
