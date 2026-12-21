@@ -114,8 +114,6 @@
   .p-lv { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); align-items: start; }
   .p-lv .f1 .frame, .p-lv .f2 .frame { width: 100%; height: 540px; } .p-lv .f2 img { object-position: 50% 62%; }
 
-  .p-pv { grid-template-columns: 1.5fr 1fr; align-items: start; }
-  .p-pv .frame { aspect-ratio: 3 / 2; }
   .pull { font: italic 300 30px/1.3 var(--serif); color: var(--ink); border-top: 1px solid var(--ink); padding-top: 18px; margin: 0; }
   .pull cite { display: block; font: 600 11px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); font-style: normal; margin-top: 14px; }
 
@@ -139,9 +137,11 @@
   #fig-rastro .sheet img { max-width: 940px; margin: 0 auto; }
   a.ref { font: 700 .82em var(--mono); color: var(--blue); text-decoration: none; background: linear-gradient(transparent 62%, rgba(242,180,60,.55) 62%); padding: 0 2px; white-space: nowrap; }
   a.ref:hover { color: var(--blue-2); background: rgba(242,180,60,.55); }
-  .p-pv { grid-template-columns: 1fr 1.25fr; align-items: start; }
-  .p-pv .frame { aspect-ratio: auto; background: #fff; border: 1px solid var(--rule); padding: 10px; }
-  .p-pv .frame img { height: auto; }
+  .p-pv .frame { background: #fff; padding: 10px; box-sizing: border-box; }
+  .p-pv .frame img { object-fit: contain; }
+  .quote-panel { flex: 0.95 1 0%; min-width: 0; display: flex; align-items: flex-end; background-color: var(--blue); color: var(--on-blue); padding: 36px; box-sizing: border-box; aspect-ratio: 0.95; }
+  .quote-panel .pull { color: #fff; border-top-color: var(--amber); font-size: 30px; }
+  .quote-panel .pull cite { color: var(--on-blue-2); }
   .award-photo { margin: 0; }
   .award-photo .frame { border: 1px solid var(--blue); padding: 6px; background: #fff; box-shadow: 4px 4px 0 rgba(19,58,107,.12); }
   .award-photo img { width: 100%; height: auto; aspect-ratio: 899 / 562; object-fit: cover; }
@@ -172,7 +172,6 @@
   .pk-v { font: 600 12px var(--sans); color: var(--ink); white-space: nowrap; text-align: right; }
   .pk-lim { position: absolute; top: -3px; bottom: -3px; left: calc((100% - 66px) * var(--limf)); border-left: 1.5px dashed var(--ink); }
   .pk-axis { display: flex; justify-content: space-between; font: 10.5px var(--mono); color: var(--ink-3); border-top: 1px solid var(--rule); padding-top: 5px; margin-right: 66px; }
-  .p-pv .stack { display: grid; gap: 22px; align-content: start; }
 
   /* EV chart */
   .ev-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13.5px; color: var(--ink-2); margin: 0 0 14px; }
@@ -199,7 +198,7 @@
 
   /* Community */
   .community { background: var(--paper-2); }
-  .story { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; padding: 64px 0; border-bottom: 1px solid var(--rule); }
+  .story { padding: 64px 0; border-bottom: 1px solid var(--rule); }
   .story:last-child { border-bottom: 0; }
   .story h3 { font: 400 36px/1.08 var(--serif); letter-spacing: -.025em; margin: 12px 0 16px; }
   .story p { margin: 0; color: var(--ink-2); }
@@ -208,6 +207,15 @@
   .s-pes figure:first-child { grid-column: 1 / -1; }
   .s-pes .frame { aspect-ratio: 4 / 3; } .s-pes figure:first-child .frame { aspect-ratio: 16 / 8; }
   .s-two { grid-template-columns: 1.5fr 1fr; align-items: start; } .s-two .frame { aspect-ratio: 3 / 2; } .s-two figure:last-child .frame { aspect-ratio: 4 / 5; }
+
+
+  /* Justified rows: every image in a row shares one height (flex-grow = aspect ratio) */
+  .row { display: flex; gap: 18px; align-items: flex-start; }
+  .row > figure { flex: var(--ar) 1 0%; min-width: 0; }
+  .row > figure .frame { aspect-ratio: var(--ar); width: 100%; height: auto; }
+  .plates .row { grid-column: 1 / -1; }
+  .story .head { display: grid; grid-template-columns: 1fr 2fr; gap: 0 56px; align-items: end; margin-bottom: 30px; }
+  .story .head h3 { margin-bottom: 0; }
 
   /* Skills */
   .skills { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 8px; }
@@ -302,6 +310,15 @@
   dialog img { max-width: 92vw; max-height: 84vh; object-fit: contain; }
   dialog p { font: italic 300 15px var(--serif); color: var(--ink-2); text-align: center; margin: 12px 0 0; }
 
+  /* Desktop: the side column takes exactly the text column's height; its photo grows or shrinks (cover crop) to fill it */
+  @media (min-width: 1101px) {
+    .side.fill { align-self: stretch; height: 0; min-height: 100%; display: flex; flex-direction: column; gap: 30px; }
+    .side.fill .fill-fig { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; }
+    .side.fill .fill-fig .frame { flex: 1 1 0; min-height: 150px; aspect-ratio: auto; overflow: hidden; }
+    .side.fill .fill-fig .pk-sheet { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; }
+    .side.fill .fill-fig button { width: 100%; height: 100%; }
+    .side.fill .fill-fig img { height: 100%; aspect-ratio: auto; object-fit: cover; }
+  }
   @media (max-width: 1100px) {
     .feature .deck { grid-template-columns: 1fr; gap: 36px; } .side { grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
   }
@@ -329,6 +346,10 @@
     .infig { grid-column: 1; } .infig .sheet { padding: 10px; } .gap { font-size: 13px; } .gap thead th { font-size: 10px; letter-spacing: .06em; } .gap th, .gap td { padding-right: 8px; } .ev-panels { grid-template-columns: 1fr; }
     .p-orca, .p-lv, .p-pv, .s-pes, .s-two, .p-orca .pair { grid-template-columns: 1fr; }
     .p-lv .f1 .frame { aspect-ratio: 4 / 5; height: auto; } .p-lv .f2 .frame { aspect-ratio: 3 / 4; height: auto; }
+  }
+  @media (max-width: 720px) {
+    .row { flex-wrap: wrap; } .row > figure, .row > .quote-panel { flex: 1 1 100%; } .quote-panel { aspect-ratio: auto; padding: 28px 24px; } .quote-panel .pull { font-size: 24px; }
+    .story .head { grid-template-columns: 1fr; gap: 14px; }
   }
 </style>
 </head>
@@ -392,7 +413,7 @@
             <p>On the bench it held 125 W at 25 V, ran 10 minutes at 5 A without cutting out, and drove two Faulhaber motors at 12 V while its input swept from 8 to 24 V. The control board (ESP32-S3, BNO085 IMU, servo drivers, CAN bus) was designed by the rest of the team.</p>
             <p class="byline">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a> and <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a> · MIT licensed</p>
           </div>
-          <div class="side">
+          <div class="side fill">
           <ul class="facts">
             <li class="big"><b>92.5 %</b><span>peak efficiency, measured</span></li>
             <li class="big"><b>140 W</b><span>maximum nominal output</span></li>
@@ -401,7 +422,7 @@
             <li><span>Input</span><span>2S–6S LiPo</span></li>
             <li><span>Stack-up</span><span>4 layers, 2 oz</span></li>
           </ul>
-          <figure class="side-fig" id="fig-krill-board"><div class="frame"><button data-full="img/krill-board.webp"><img src="img/krill-board.webp" loading="lazy" width="1400" height="960" alt="Top view of the KRILL power board with XT60 connectors, inductor, MOSFETs and the LM5175 controller"></button></div><figcaption><b>Fig. 1</b>KRILL, assembled: four switches, one inductor, one controller.</figcaption></figure>
+          <figure class="side-fig fill-fig" id="fig-krill-board"><div class="frame"><button data-full="img/krill-board.webp"><img src="img/krill-board.webp" loading="lazy" width="1400" height="960" alt="Top view of the KRILL power board with XT60 connectors, inductor, MOSFETs and the LM5175 controller"></button></div><figcaption><b>Fig. 1</b>KRILL, assembled: four switches, one inductor, one controller.</figcaption></figure>
           </div>
         </div>
         <figure class="infig" id="fig-krill"><div class="sheet"><button data-full="img/krill-topology.svg" aria-label="Enlarge the KRILL topology diagram"><img src="img/krill-topology.svg" loading="lazy" width="1131" height="620" alt="Schematic of KRILL: input capacitor, buck leg Q1/Q2, 4.7 µH inductor, boost leg Q3/Q4, 5 milliohm current-sense resistor, output filter and feedback divider to the load; below, the LM5175 controller with gate drivers, current sensing, type II compensator and a PWM modulator that switches between buck, buck-boost and boost"></button></div><figcaption><b>Fig. 2</b>KRILL topology. Top: the four-switch power stage and output filter. Bottom: the LM5175 current-mode controller, whose modulator moves between buck, buck-boost and boost as the battery drains.</figcaption></figure>
@@ -423,7 +444,7 @@
             <p>Telemetry streams over Wi-Fi to a live dashboard: in the clip, the IMU's acceleration updates in real time while the robot is driven.</p>
             <p class="byline">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a></p>
           </div>
-          <div class="side">
+          <div class="side fill">
           <ul class="facts">
             <li><span>Microcontroller</span><span>ESP32</span></li>
             <li><span>Sensors</span><span>MPU6050, TCS34725</span></li>
@@ -431,7 +452,7 @@
             <li><span>Input</span><span>Gamepad (Bluepad32)</span></li>
             <li><span>Link</span><span>Wi-Fi telemetry</span></li>
           </ul>
-          <figure class="side-fig crop" id="fig-lv-lab"><div class="frame"><button data-full="img/limpiavidrios-lab.webp"><img src="img/limpiavidrios-lab.webp" loading="lazy" width="1225" height="919" alt="The team in a small lab full of tools and a whiteboard"></button></div><figcaption><b>Fig. 5</b>The team, late in the lab.</figcaption></figure>
+          <figure class="side-fig crop fill-fig" id="fig-lv-lab"><div class="frame"><button data-full="img/limpiavidrios-lab.webp"><img src="img/limpiavidrios-lab.webp" loading="lazy" width="1225" height="919" alt="The team in a small lab full of tools and a whiteboard"></button></div><figcaption><b>Fig. 5</b>The team, late in the lab.</figcaption></figure>
           </div>
         </div>
         <div class="plates p-lv">
@@ -462,11 +483,9 @@
           <figure class="side-fig" id="fig-pv-iv"><div class="frame"><button data-full="img/pv-iv-fidelity.webp"><img src="img/pv-iv-fidelity.webp" loading="lazy" width="970" height="748" alt="I-V curve at 1000 W per square metre and 25 degrees: the single-diode model curve with its MPP, and 79 measured points following it from about 17.5 V to open circuit near 24 V"></button></div><figcaption><b>Fig. 7</b>Isolated I-V fidelity at 1000 W/m² and 25 °C: single-diode model against 79 measured points.</figcaption></figure>
           </div>
         </div>
-        <div class="plates p-pv">
-          <div class="stack">
-            <blockquote class="pull">“Every setpoint reconstructed from its environmental origin; every measurement followed to the SCADA record.”<cite>From the SPEC talk</cite></blockquote>
-          </div>
-          <figure id="fig-pv-day"><div class="frame"><button data-full="img/pv-inverter-day.webp"><img src="img/pv-inverter-day.webp" loading="lazy" width="989" height="1251" alt="Three stacked plots over hours 5 to 19: model setpoint as a step line and measured steady-state values as dots for power peaking near 57 W, current near 3 A, and voltage near 18 to 19 V"></button></div><figcaption><b>Fig. 8</b>A day in Cali on the grid-tie microinverter: setpoint against measured (a) power, (b) current and (c) voltage.</figcaption></figure>
+        <div class="plates row p-pv">
+          <div class="quote-panel grid-bp"><blockquote class="pull">“Every setpoint reconstructed from its environmental origin; every measurement followed to the SCADA record.”<cite>From the SPEC talk</cite></blockquote></div>
+          <figure id="fig-pv-day" style="--ar:0.7906"><div class="frame"><button data-full="img/pv-inverter-day.webp"><img src="img/pv-inverter-day.webp" loading="lazy" width="989" height="1251" alt="Three stacked plots over hours 5 to 19: model setpoint as a step line and measured steady-state values as dots for power peaking near 57 W, current near 3 A, and voltage near 18 to 19 V"></button></div><figcaption><b>Fig. 8</b>A day in Cali on the grid-tie microinverter: setpoint against measured (a) power, (b) current and (c) voltage.</figcaption></figure>
         </div>
       </article>
 
@@ -481,7 +500,7 @@
             <p>We tested it on the street with a prepaid SIM: the tracker reported over 4G and got a GPS fix in about a minute under open sky.</p>
             <p class="byline">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a> and <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a></p>
           </div>
-          <div class="side">
+          <div class="side fill">
           <ul class="facts">
             <li class="big"><b>Best project</b><span>Electronic Engineering, Semana de la Innovación, Universidad de los Andes</span></li>
             <li><span>Tracking</span><span>Live, over 4G and GPS</span></li>
@@ -489,7 +508,7 @@
             <li><span>Battery removed</span><span>Bike stays stopped</span></li>
             <li><span>Access</span><span>Any browser</span></li>
           </ul>
-          <figure class="award-photo"><div class="frame"><button data-full="img/rastro-award.webp"><img src="img/rastro-award.webp" loading="lazy" width="899" height="562" alt="Four people on stage holding certificates in front of the Semana de la Innovación screen at Universidad de los Andes"></button></div><figcaption><b>Fig. 9</b>Receiving the award at Semana de la Innovación.</figcaption></figure>
+          <figure class="award-photo fill-fig"><div class="frame"><button data-full="img/rastro-award.webp"><img src="img/rastro-award.webp" loading="lazy" width="899" height="562" alt="Four people on stage holding certificates in front of the Semana de la Innovación screen at Universidad de los Andes"></button></div><figcaption><b>Fig. 9</b>Receiving the award at Semana de la Innovación.</figcaption></figure>
           </div>
         </div>
         <figure class="infig" id="fig-rastro"><div class="sheet"><button data-full="img/rastro-how-it-works.svg" aria-label="Enlarge the RASTRO overview"><img src="img/rastro-how-it-works.svg" loading="lazy" width="636" height="315" alt="How RASTRO works: a hidden tracker on the bike sends position, speed and battery to the RASTRO service, which shows a live map and status to the owner on a phone; the owner sends an order to immobilize, which reaches the bike; the bike is only stopped below 5 km/h, confirms to the owner, and stays stopped if the battery is disconnected"></button></div><figcaption><b>Fig. 10</b>How RASTRO works for its owner: the bike reports, the owner watches, and a remote stop waits until the bike is safe to stop.</figcaption></figure>
@@ -505,7 +524,7 @@
             <p>We compared it with uncoordinated charging, centralized model predictive control (6-hour receding horizon) and the centralized optimum (a convex QP in CasADi + IPOPT) across three congestion scenarios. Left alone, the fleet blows through the transformer limit: in the evening-rush scenario 80 % of the cars arrive at 18:00 and demand peaks at 39 kW on a 22 kW limit (<a class="ref" href="#fig-ev-peaks">Fig. 11</a>, <a class="ref" href="#fig-ev">Fig. 12</a>). The distributed version, running online with the same 6-hour horizon as MPC, stays under the limit and lands within 5 % of the optimum, practically tied with centralized MPC (<a class="ref" href="#tab-ev">Table 1</a>).</p>
             <p class="byline">With Juan José Rincón Perico · built on the <em>popgames</em> toolbox</p>
           </div>
-          <div class="side">
+          <div class="side fill">
           <ul class="facts">
             <li class="big"><b>&lt; 5 %</b><span>above the centralized optimum, distributed and online</span></li>
             <li><span>Fleet</span><span>10 EVs, 3–7.4 kW chargers</span></li>
@@ -513,7 +532,7 @@
             <li><span>Baselines</span><span>Uncoordinated, MPC, optimum</span></li>
             <li><span>Tools</span><span>Python, CasADi, IPOPT</span></li>
           </ul>
-          <figure class="side-fig" id="fig-ev-peaks"><div class="sheet pk-sheet"><div class="ev-legend"><span><i style="border-color:#c2611f"></i>Uncoordinated</span><span><i style="border-color:#2a5ea3"></i>Distributed</span><span><i class="cap"></i>Limit</span></div><div class="pk"><div class="pk-h"><b>S1</b> · 15 kW limit</div><div class="pk-bars" style="--limf:0.3750"><div class="pk-bar u" style="width:64.5%"></div><span class="pk-v">25.8 kW</span><div class="pk-bar d" style="width:37.5%"></div><span class="pk-v">15.0 kW</span><i class="pk-lim" aria-hidden="true"></i></div></div><div class="pk"><div class="pk-h"><b>S2</b> · 22 kW limit</div><div class="pk-bars" style="--limf:0.5500"><div class="pk-bar u" style="width:97.8%"></div><span class="pk-v">39.1 kW</span><div class="pk-bar d" style="width:54.0%"></div><span class="pk-v">21.6 kW</span><i class="pk-lim" aria-hidden="true"></i></div></div><div class="pk"><div class="pk-h"><b>S3</b> · 12 kW limit</div><div class="pk-bars" style="--limf:0.3000"><div class="pk-bar u" style="width:61.3%"></div><span class="pk-v">24.5 kW</span><div class="pk-bar d" style="width:30.0%"></div><span class="pk-v">12.0 kW</span><i class="pk-lim" aria-hidden="true"></i></div></div><div class="pk-axis"><span>0</span><span>20</span><span>40 kW</span></div></div><figcaption><b>Fig. 11</b>Peak fleet demand in each scenario against the transformer limit.</figcaption></figure>
+          <figure class="side-fig fill-fig" id="fig-ev-peaks"><div class="sheet pk-sheet"><div class="ev-legend"><span><i style="border-color:#c2611f"></i>Uncoordinated</span><span><i style="border-color:#2a5ea3"></i>Distributed</span><span><i class="cap"></i>Limit</span></div><div class="pk"><div class="pk-h"><b>S1</b> · 15 kW limit</div><div class="pk-bars" style="--limf:0.3750"><div class="pk-bar u" style="width:64.5%"></div><span class="pk-v">25.8 kW</span><div class="pk-bar d" style="width:37.5%"></div><span class="pk-v">15.0 kW</span><i class="pk-lim" aria-hidden="true"></i></div></div><div class="pk"><div class="pk-h"><b>S2</b> · 22 kW limit</div><div class="pk-bars" style="--limf:0.5500"><div class="pk-bar u" style="width:97.8%"></div><span class="pk-v">39.1 kW</span><div class="pk-bar d" style="width:54.0%"></div><span class="pk-v">21.6 kW</span><i class="pk-lim" aria-hidden="true"></i></div></div><div class="pk"><div class="pk-h"><b>S3</b> · 12 kW limit</div><div class="pk-bars" style="--limf:0.3000"><div class="pk-bar u" style="width:61.3%"></div><span class="pk-v">24.5 kW</span><div class="pk-bar d" style="width:30.0%"></div><span class="pk-v">12.0 kW</span><i class="pk-lim" aria-hidden="true"></i></div></div><div class="pk-axis"><span>0</span><span>20</span><span>40 kW</span></div></div><figcaption><b>Fig. 11</b>Peak fleet demand in each scenario against the transformer limit.</figcaption></figure>
           </div>
         </div>
         <figure class="infig" id="fig-ev">
@@ -553,39 +572,33 @@
       <div class="s-head"><h2>Community &amp; <em>leadership</em></h2><span class="label">IEEE PES</span></div>
 
       <div class="story">
-        <div>
-          <span class="label">IEEE PES · Uniandes student chapter</span>
-          <h3>Bringing the power sector to campus</h3>
-          <p>Industry talks, technical visits and info sessions with the Power &amp; Energy Society chapter, including joint activities with the Power Electronics Society chapter.</p>
-        </div>
-        <div class="plates s-pes">
-          <figure><div class="frame"><button data-full="img/pes-abb-talk.webp"><img src="img/pes-abb-talk.webp" loading="lazy" width="1600" height="1200" alt="Group photo after an ABB talk on digital substations"></button></div><figcaption>After an industry talk on digital substations.</figcaption></figure>
-          <figure><div class="frame"><button data-full="img/pes-plant-visit.webp"><img src="img/pes-plant-visit.webp" loading="lazy" width="1600" height="1204" alt="Chapter members in hard hats inside a power plant turbine hall"></button></div><figcaption>A technical visit to a power plant.</figcaption></figure>
-          <figure><div class="frame"><button data-full="img/pes-pels-group.webp"><img src="img/pes-pels-group.webp" loading="lazy" width="1280" height="960" alt="Group holding the PES and PELS flags"></button></div><figcaption>A joint PES × PELS session.</figcaption></figure>
+        <div class="head"><div><span class="label">IEEE PES · Uniandes student chapter</span>
+          <h3>Bringing the power sector to campus</h3></div>
+          <p>Industry talks, technical visits and info sessions with the Power &amp; Energy Society chapter, including joint activities with the Power Electronics Society chapter.</p></div>
+        <div class="plates row">
+          <figure style="--ar:1.3333"><div class="frame"><button data-full="img/pes-abb-talk.webp"><img src="img/pes-abb-talk.webp" loading="lazy" width="1600" height="1200" alt="Group photo after an ABB talk on digital substations"></button></div><figcaption>After an industry talk on digital substations.</figcaption></figure>
+          <figure style="--ar:1.3289"><div class="frame"><button data-full="img/pes-plant-visit.webp"><img src="img/pes-plant-visit.webp" loading="lazy" width="1600" height="1204" alt="Chapter members in hard hats inside a power plant turbine hall"></button></div><figcaption>A technical visit to a power plant.</figcaption></figure>
+          <figure style="--ar:1.3333"><div class="frame"><button data-full="img/pes-pels-group.webp"><img src="img/pes-pels-group.webp" loading="lazy" width="1280" height="960" alt="Group holding the PES and PELS flags"></button></div><figcaption>A joint PES × PELS session.</figcaption></figure>
         </div>
       </div>
 
       <div class="story">
-        <div>
-          <span class="label">IEEE PES Region 9 · 2025</span>
-          <h3>Chapter Leaders Training</h3>
-          <p>Training alongside student chapter leaders from across Latin America: Bolivia, Chile, Colombia, Ecuador, El Salvador, Mexico, Peru and more.</p>
-        </div>
-        <div class="plates s-two">
-          <figure><div class="frame"><button data-full="img/pes-r9-clt-group.webp"><img src="img/pes-r9-clt-group.webp" loading="lazy" width="1280" height="853" alt="Region 9 chapter leaders holding national flags"></button></div><figcaption>Region 9 chapter leaders.</figcaption></figure>
-          <figure><div class="frame"><button data-full="img/pes-r9-clt-candid.webp"><img src="img/pes-r9-clt-candid.webp" loading="lazy" width="1280" height="853" alt="Luis smiling with a coffee mug during a break"></button></div><figcaption>Coffee break.</figcaption></figure>
+        <div class="head"><div><span class="label">IEEE PES Region 9 · 2025</span>
+          <h3>Chapter Leaders Training</h3></div>
+          <p>Training alongside student chapter leaders from across Latin America: Bolivia, Chile, Colombia, Ecuador, El Salvador, Mexico, Peru and more.</p></div>
+        <div class="plates row">
+          <figure style="--ar:1.5006"><div class="frame"><button data-full="img/pes-r9-clt-group.webp"><img src="img/pes-r9-clt-group.webp" loading="lazy" width="1280" height="853" alt="Region 9 chapter leaders holding national flags"></button></div><figcaption>Region 9 chapter leaders.</figcaption></figure>
+          <figure style="--ar:1.5006"><div class="frame"><button data-full="img/pes-r9-clt-candid.webp"><img src="img/pes-r9-clt-candid.webp" loading="lazy" width="1280" height="853" alt="Luis smiling with a coffee mug during a break"></button></div><figcaption>Coffee break.</figcaption></figure>
         </div>
       </div>
 
       <div class="story">
-        <div>
-          <span class="label">IEEE SPEC</span>
-          <h3>Presenting the work</h3>
-          <p>I presented the PV emulator at IEEE SPEC, then met the engineers and students who make up the region's power community.</p>
-        </div>
-        <div class="plates s-two">
-          <figure><div class="frame"><button data-full="img/spec-group.webp"><img src="img/spec-group.webp" loading="lazy" width="1280" height="960" alt="Large group photo of IEEE SPEC participants"></button></div><figcaption>SPEC participants.</figcaption></figure>
-          <figure><div class="frame"><button data-full="img/spec-talk.webp"><img src="img/spec-talk.webp" loading="lazy" width="1600" height="1064" alt="Luis speaking into a microphone"></button></div><figcaption>On stage.</figcaption></figure>
+        <div class="head"><div><span class="label">IEEE SPEC</span>
+          <h3>Presenting the work</h3></div>
+          <p>I presented the PV emulator at IEEE SPEC, then met the engineers and students who make up the region's power community.</p></div>
+        <div class="plates row">
+          <figure style="--ar:1.3333"><div class="frame"><button data-full="img/spec-group.webp"><img src="img/spec-group.webp" loading="lazy" width="1280" height="960" alt="Large group photo of IEEE SPEC participants"></button></div><figcaption>SPEC participants.</figcaption></figure>
+          <figure style="--ar:1.5038"><div class="frame"><button data-full="img/spec-talk.webp"><img src="img/spec-talk.webp" loading="lazy" width="1600" height="1064" alt="Luis speaking into a microphone"></button></div><figcaption>On stage.</figcaption></figure>
         </div>
       </div>
     </div>
