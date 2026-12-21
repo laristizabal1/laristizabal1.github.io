@@ -142,6 +142,14 @@
   .p-pv { grid-template-columns: 1fr 1.25fr; align-items: start; }
   .p-pv .frame { aspect-ratio: auto; background: #fff; border: 1px solid var(--rule); padding: 10px; }
   .p-pv .frame img { height: auto; }
+  .side { align-self: start; display: grid; gap: 30px; }
+  .award-photo { margin: 0; }
+  .award-photo .frame { border: 1px solid var(--blue); padding: 6px; background: #fff; box-shadow: 4px 4px 0 rgba(19,58,107,.12); }
+  .award-photo img { width: 100%; height: auto; aspect-ratio: 899 / 1124; object-fit: cover; }
+  .award-photo button { all: unset; display: block; cursor: zoom-in; }
+  .award-photo button:focus-visible { outline: 2px solid var(--blue-2); }
+  .award-photo figcaption { font: italic 300 14.5px/1.45 var(--serif); color: var(--ink-3); padding-top: 10px; }
+  .award-photo figcaption b { font: 700 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--blue); font-style: normal; margin-right: 8px; }
   .p-pv .stack { display: grid; gap: 22px; align-content: start; }
 
   /* EV chart */
@@ -439,10 +447,11 @@
             <h3>RASTRO</h3>
             <p class="standfirst">If a motorcycle is stolen, its owner should be able to see where it is and stop it, without putting anyone at risk.</p>
             <p>A tracking and immobilization device for motorcycles, built for the Electronics Workshop course. An ESP32 board with a 4G LTE modem and GNSS (LilyGO T-A7670) reports position, speed and battery over HTTPS. The owner follows the bike live on a web dashboard and can cut it remotely.</p>
-            <p>The cut is designed to be safe (<a class="ref" href="#fig-rastro">Fig. 9</a>). The command waits on the server and rides back on the tracker's next telemetry response, and the relay only opens once the bike is below 5 km/h. The relay state is kept in flash, so disconnecting the battery does not release the bike, and the tracker acknowledges a command only after it has acted on it.</p>
+            <p>The cut is designed to be safe (<a class="ref" href="#fig-rastro">Fig. 10</a>). The command waits on the server and rides back on the tracker's next telemetry response, and the relay only opens once the bike is below 5 km/h. The relay state is kept in flash, so disconnecting the battery does not release the bike, and the tracker acknowledges a command only after it has acted on it.</p>
             <p>Behind it sits a FastAPI backend with 15 endpoints: JWT for owners, and per-device API keys stored only as hashes. It is deployed on free tiers of Vercel and Neon Postgres. On real hardware with a prepaid SIM, the tracker reported over 4G and got a GNSS fix in about a minute under open sky.</p>
             <p class="byline">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a> and <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a></p>
           </div>
+          <div class="side">
           <ul class="facts">
             <li class="big"><b>Best project</b><span>Electronic Engineering, Semana de la Innovación, Universidad de los Andes</span></li>
             <li><span>Board</span><span>LilyGO T-A7670 (ESP32, 4G, GNSS)</span></li>
@@ -451,8 +460,10 @@
             <li><span>Backend</span><span>FastAPI, Postgres</span></li>
             <li><span>Hosting</span><span>Vercel + Neon, free tier</span></li>
           </ul>
+          <figure class="award-photo"><div class="frame"><button data-full="img/rastro-award.webp"><img src="img/rastro-award.webp" loading="lazy" width="899" height="1124" alt="Four people on stage holding certificates in front of the Semana de la Innovación screen at Universidad de los Andes"></button></div><figcaption><b>Fig. 9</b>Receiving the award at Semana de la Innovación.</figcaption></figure>
+          </div>
         </div>
-        <figure class="infig" id="fig-rastro"><div class="sheet"><button data-full="img/rastro-immobilize.svg" aria-label="Enlarge the RASTRO command sequence"><img src="img/rastro-immobilize.svg" loading="lazy" width="608" height="446" alt="Sequence diagram between the owner dashboard, the FastAPI backend and the RASTRO tracker: the owner posts an immobilize command, the backend queues it, the tracker posts telemetry and receives the pending command in the response, cuts the relay only below 5 km/h and saves the state, then acknowledges; the dashboard polls and sees the bike as immobilized"></button></div><figcaption><b>Fig. 9</b>How a remote cut reaches the bike. The command rides on the tracker's own telemetry cycle, and the relay waits until the bike has stopped.</figcaption></figure>
+        <figure class="infig" id="fig-rastro"><div class="sheet"><button data-full="img/rastro-immobilize.svg" aria-label="Enlarge the RASTRO command sequence"><img src="img/rastro-immobilize.svg" loading="lazy" width="608" height="446" alt="Sequence diagram between the owner dashboard, the FastAPI backend and the RASTRO tracker: the owner posts an immobilize command, the backend queues it, the tracker posts telemetry and receives the pending command in the response, cuts the relay only below 5 km/h and saves the state, then acknowledges; the dashboard polls and sees the bike as immobilized"></button></div><figcaption><b>Fig. 10</b>How a remote cut reaches the bike. The command rides on the tracker's own telemetry cycle, and the relay waits until the bike has stopped.</figcaption></figure>
       </article>
 
       <article class="feature" id="ev">
@@ -462,7 +473,7 @@
             <h3>Charging a fleet with no one in charge</h3>
             <p class="standfirst">Ten cars, one transformer and no central coordinator. How close can they get to the optimum on their own?</p>
             <p>Each electric vehicle is modelled as a population in a generalized Nash equilibrium population game. A Lagrangian payoff mechanism puts a price on the shared transformer capacity, and each car revises its own charging schedule against that price, so no one solves the fleet's problem centrally.</p>
-            <p>We compared it with uncoordinated charging, centralized model predictive control (6-hour receding horizon) and the centralized optimum (a convex QP in CasADi + IPOPT) across three congestion scenarios. Left alone, the fleet blows through the transformer limit: in the evening-rush scenario 80 % of the cars arrive at 18:00 and demand peaks at 39 kW on a 22 kW limit (<a class="ref" href="#fig-ev">Fig. 10</a>). The distributed version, running online with the same 6-hour horizon as MPC, stays under the limit and lands within 5 % of the optimum, practically tied with centralized MPC (<a class="ref" href="#tab-ev">Table 1</a>).</p>
+            <p>We compared it with uncoordinated charging, centralized model predictive control (6-hour receding horizon) and the centralized optimum (a convex QP in CasADi + IPOPT) across three congestion scenarios. Left alone, the fleet blows through the transformer limit: in the evening-rush scenario 80 % of the cars arrive at 18:00 and demand peaks at 39 kW on a 22 kW limit (<a class="ref" href="#fig-ev">Fig. 11</a>). The distributed version, running online with the same 6-hour horizon as MPC, stays under the limit and lands within 5 % of the optimum, practically tied with centralized MPC (<a class="ref" href="#tab-ev">Table 1</a>).</p>
             <p class="byline">With Juan José Rincón Perico · built on the <em>popgames</em> toolbox</p>
           </div>
           <ul class="facts">
@@ -479,7 +490,7 @@
             <div class="ev-panels" id="ev-panels"></div>
             <div class="ev-tip" id="ev-tip" role="status"></div>
           </div>
-          <figcaption><b>Fig. 10</b>Total fleet charging power over the day in the three scenarios (kW). Hover or tap a panel to read each hour.</figcaption>
+          <figcaption><b>Fig. 11</b>Total fleet charging power over the day in the three scenarios (kW). Hover or tap a panel to read each hour.</figcaption>
         </figure>
         <div class="infig" id="tab-ev" style="margin-top:8px">
           <table class="gap">
