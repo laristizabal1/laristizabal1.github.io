@@ -1,5 +1,5 @@
 # Texts that stay the same in Spanish
-SAME = ['L. Aristizabal', 'CV', 'LinkedIn', 'GitHub', 'Bogotá, Colombia', '© 2026 Luis Aristizabal', 'ORCA & KRILL', 'ORCA', 'RASTRO', 'MENTORU', 'LM5175',
+SAME = ['L. Aristizabal', 'CV', 'CV (PDF)', 'LinkedIn', 'GitHub', 'Bogotá, Colombia', '© 2026 Luis Aristizabal', 'ORCA & KRILL', 'ORCA', 'RASTRO', 'MENTORU', 'LM5175',
  'Felipe Gutiérrez', 'Juan Angulo', 'Proyecto Retos', 'popgames', 'EA-PS 10060-170', 'NASA POWER API', 'SCPI, Modbus TCP', 'Dash', 'Python, CasADi, IPOPT',
  '2S–6S LiPo', 'LTspice · Typhoon HIL', 'ESP32 · C/C++', 'ESP-NOW · Wi-Fi', 'CasADi · IPOPT', 'KiCad', 'Python · MATLAB', 'Modbus TCP · Dash', 'LaTeX', '139 Wh/km', 'Control',
  'Fig. 0', 'Fig. 1', 'Fig. 2', 'Fig. 3', 'Fig. 4', 'Fig. 5', 'Fig. 6', 'Fig. 7', 'Fig. 8', 'Fig. 9', 'Fig. 10']
@@ -16,11 +16,12 @@ T = [
 ('<a href="#community">Community</a>', '<a href="#community">Comunidad</a>'),
 ('href="#skills">Toolkit</a>', 'href="#skills">Herramientas</a>'),
 ('href="#contact">Contact</a>', 'href="#contact">Contacto</a>'),
+('Luis-Aristizabal-CV.pdf', 'Luis-Aristizabal-CV-ES.pdf'),
 # hero
 ('Electrical &amp; Electronic Engineering · Universidad de los Andes', 'Ingeniería Eléctrica y Electrónica · Universidad de los Andes'),
 ('Power electronics, <em>built and measured.</em>', 'Electrónica de potencia, <em>construida y medida.</em>'),
 ("I design converters, firmware and the controllers that coordinate them, and I don't call a design finished until it has been measured against real hardware or a theoretical benchmark.", 'Diseño convertidores, firmware y los controladores que los coordinan. No doy un diseño por terminado hasta medirlo contra hardware real o una referencia teórica.'),
-('See the measured work', 'Ver los proyectos medidos'), ('Download CV', 'Descargar CV (en inglés)'), ('Get in touch', 'Contáctame'),
+('See the measured work', 'Ver los proyectos medidos'), ('Download CV', 'Descargar CV'), ('Get in touch', 'Contáctame'),
 ('Portrait of Luis Aristizabal in front of a brick colonial building', 'Retrato de Luis Aristizabal frente a un edificio colonial de ladrillo'),
 ('Line drawing of the KRILL power stage: input capacitor, buck leg Q1 and Q2, a 4.7 µH inductor, boost leg Q3 and Q4, a 5 milliohm sense resistor, output filter, feedback divider and the motor-driver load', 'Dibujo de la etapa de potencia de KRILL: capacitor de entrada, rama buck Q1 y Q2, inductor de 4.7 µH, rama boost Q3 y Q4, resistencia de sensado de 5 miliohmios, filtro de salida, divisor de realimentación y la carga del driver de motores'),
 ('The power stage I designed for the ORCA robots: two switch legs around one inductor let the output sit above or below the battery voltage. Full drawing with the controller in ', 'La etapa de potencia que diseñé para los robots ORCA: dos ramas de conmutación alrededor de un inductor permiten que la salida quede por encima o por debajo de la tensión de la batería. El esquema completo, con el controlador, está en la '),
@@ -144,5 +145,5 @@ T = [
 ('<h3>Embedded</h3>', '<h3>Embebidos</h3>'), ('State machines', 'Máquinas de estados'), ('IMU &amp; sensor fusion', 'IMU y fusión de sensores'),
 ('<li>Population games</li><li>Model predictive control</li>', '<li>Juegos poblacionales</li><li>Control predictivo (MPC)</li>'), ('Signal processing', 'Procesamiento de señales'), ('<h3>Tools</h3>', '<h3>Software</h3>'),
 ('<span class="label">Contact</span>', '<span class="label">Contacto</span>'), ("Let's build something <em>worth measuring.</em>", 'Construyamos algo <em>que valga la pena medir.</em>'),
-('>Email</a>', '>Correo</a>'), ('>CV (PDF)</a>', '>CV (PDF, en inglés)</a>'), ('aria-label="Photo viewer"', 'aria-label="Visor de fotos"'), ('class="x">Close<', 'class="x">Cerrar<'),
+('>Email</a>', '>Correo</a>'),  ('aria-label="Photo viewer"', 'aria-label="Visor de fotos"'), ('class="x">Close<', 'class="x">Cerrar<'),
 ]
