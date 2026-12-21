@@ -102,17 +102,17 @@
   .plates figcaption { font: italic 300 14.5px/1.45 var(--serif); color: var(--ink-3); padding-top: 9px; }
   .plates figcaption b { font: 700 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--blue); font-style: normal; margin-right: 8px; }
 
-  .p-orca { grid-template-columns: 0.8fr 1.6fr; }
+  .p-orca { grid-template-columns: repeat(3, 1fr); align-items: start; }
   .p-orca .f1 .frame { aspect-ratio: 4 / 5; background: #0c0f0d; } .p-orca .f1 video { object-fit: contain; }
   .p-orca .f2 .frame { aspect-ratio: 1400 / 960; height: auto; }
   .p-orca .f2 { align-self: start; }
-  .p-orca .f3 .frame, .p-orca .f4 .frame { aspect-ratio: 4 / 3; }
+  .p-orca .f3 .frame, .p-orca .f4 .frame { aspect-ratio: 4 / 5; }
   .p-orca .film { grid-column: 1 / -1; }
   .p-orca .film .frame { aspect-ratio: 16 / 9; background: #0c0f0d; } .p-orca .film video { object-fit: contain; }
   .p-orca .pair { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.33fr; gap: 18px; }
 
-  .p-lv { grid-template-columns: 0.85fr 1fr 1.5fr; align-items: start; }
-  .p-lv .f1 .frame { aspect-ratio: 9 / 16; } .p-lv .f2 .frame { aspect-ratio: 3 / 4; } .p-lv .f3 .frame { aspect-ratio: 4 / 3; }
+  .p-lv { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); align-items: start; }
+  .p-lv .f1 .frame, .p-lv .f2 .frame { width: 100%; height: 540px; } .p-lv .f2 img { object-position: 50% 62%; }
 
   .p-pv { grid-template-columns: 1.5fr 1fr; align-items: start; }
   .p-pv .frame { aspect-ratio: 3 / 2; }
@@ -136,20 +136,42 @@
   .infig button:focus-visible { outline: 2px solid var(--blue-2); }
   .infig figcaption { font: italic 300 14.5px/1.45 var(--serif); color: var(--ink-3); padding-top: 10px; max-width: 75ch; }
   .infig figcaption b { font: 700 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--blue); font-style: normal; margin-right: 8px; }
-  #fig-rastro .sheet img { max-width: 860px; margin: 0 auto; }
+  #fig-rastro .sheet img { max-width: 940px; margin: 0 auto; }
   a.ref { font: 700 .82em var(--mono); color: var(--blue); text-decoration: none; background: linear-gradient(transparent 62%, rgba(242,180,60,.55) 62%); padding: 0 2px; white-space: nowrap; }
   a.ref:hover { color: var(--blue-2); background: rgba(242,180,60,.55); }
   .p-pv { grid-template-columns: 1fr 1.25fr; align-items: start; }
   .p-pv .frame { aspect-ratio: auto; background: #fff; border: 1px solid var(--rule); padding: 10px; }
   .p-pv .frame img { height: auto; }
-  .side { align-self: start; display: grid; gap: 30px; }
   .award-photo { margin: 0; }
   .award-photo .frame { border: 1px solid var(--blue); padding: 6px; background: #fff; box-shadow: 4px 4px 0 rgba(19,58,107,.12); }
-  .award-photo img { width: 100%; height: auto; aspect-ratio: 899 / 1124; object-fit: cover; }
+  .award-photo img { width: 100%; height: auto; aspect-ratio: 899 / 562; object-fit: cover; }
   .award-photo button { all: unset; display: block; cursor: zoom-in; }
   .award-photo button:focus-visible { outline: 2px solid var(--blue-2); }
   .award-photo figcaption { font: italic 300 14.5px/1.45 var(--serif); color: var(--ink-3); padding-top: 10px; }
   .award-photo figcaption b { font: 700 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--blue); font-style: normal; margin-right: 8px; }
+
+  /* Side column: facts + a margin figure, so the column under the facts is never empty */
+  .side { align-self: start; display: grid; gap: 30px; }
+  .side-fig { margin: 0; }
+  .side-fig .frame, .side-fig .sheet { border: 1px solid var(--blue); background: #fff; box-shadow: 4px 4px 0 rgba(19,58,107,.12); }
+  .side-fig .frame { padding: 6px; }
+  .side-fig img { display: block; width: 100%; height: auto; }
+  .side-fig button { all: unset; display: block; width: 100%; cursor: zoom-in; }
+  .side-fig button:focus-visible { outline: 2px solid var(--blue-2); }
+  .side-fig figcaption { font: italic 300 14.5px/1.45 var(--serif); color: var(--ink-3); padding-top: 10px; }
+  .side-fig figcaption b { font: 700 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--blue); font-style: normal; margin-right: 8px; }
+  .side-fig.crop .frame { aspect-ratio: 2 / 1; overflow: hidden; } .side-fig.crop button { height: 100%; } .side-fig.crop img { height: 100%; object-fit: cover; }
+  .pk-sheet { padding: 18px 20px 14px; }
+  .pk-sheet .ev-legend { font-size: 12.5px; gap: 6px 16px; margin-bottom: 12px; }
+  .pk { margin-bottom: 14px; }
+  .pk-h { font: 11px var(--mono); letter-spacing: .06em; color: var(--ink-3); margin-bottom: 6px; }
+  .pk-h b { color: var(--ink); }
+  .pk-bars { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: 4px 10px; align-items: center; }
+  .pk-bar { height: 16px; border-radius: 0 3px 3px 0; position: relative; min-width: 2px; }
+  .pk-bar.u { background: #c2611f; } .pk-bar.d { background: #2a5ea3; }
+  .pk-v { font: 600 12px var(--sans); color: var(--ink); white-space: nowrap; text-align: right; }
+  .pk-lim { position: absolute; top: -3px; bottom: -3px; left: calc((100% - 66px) * var(--limf)); border-left: 1.5px dashed var(--ink); }
+  .pk-axis { display: flex; justify-content: space-between; font: 10.5px var(--mono); color: var(--ink-3); border-top: 1px solid var(--rule); padding-top: 5px; margin-right: 66px; }
   .p-pv .stack { display: grid; gap: 22px; align-content: start; }
 
   /* EV chart */
@@ -280,6 +302,9 @@
   dialog img { max-width: 92vw; max-height: 84vh; object-fit: contain; }
   dialog p { font: italic 300 15px var(--serif); color: var(--ink-2); text-align: center; margin: 12px 0 0; }
 
+  @media (max-width: 1100px) {
+    .feature .deck { grid-template-columns: 1fr; gap: 36px; } .side { grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+  }
   @media (max-width: 980px) {
     .hero .wrap, .feature .deck, .story { grid-template-columns: 1fr; gap: 36px; }
     .hero .frame-dim { max-width: 380px; }
@@ -300,9 +325,10 @@
     .frame-dim { padding: 26px 22px 40px 36px; } .frame-dim .dim.h { left: 36px; right: 22px; } .frame-dim .dim.v { top: 26px; bottom: 40px; } .frame-dim .tag { right: 22px; }
     .drawing { padding-top: 34px; } .drawing .circuit { overflow: visible; } .drawing .circuit img { min-width: 0; } .drawing .sheet-head { margin-bottom: 16px; }
     .plates { grid-column: 1; }
+    .side { grid-template-columns: 1fr; }
     .infig { grid-column: 1; } .infig .sheet { padding: 10px; } .gap { font-size: 13px; } .gap thead th { font-size: 10px; letter-spacing: .06em; } .gap th, .gap td { padding-right: 8px; } .ev-panels { grid-template-columns: 1fr; }
     .p-orca, .p-lv, .p-pv, .s-pes, .s-two, .p-orca .pair { grid-template-columns: 1fr; }
-    .p-lv .f1 .frame { aspect-ratio: 4 / 5; }
+    .p-lv .f1 .frame { aspect-ratio: 4 / 5; height: auto; } .p-lv .f2 .frame { aspect-ratio: 3 / 4; height: auto; }
   }
 </style>
 </head>
@@ -341,7 +367,7 @@
     <div class="wrap">
       <div class="sheet-head"><span>Sheet 01 · KRILL power stage</span><span>Dwg. LA-001 · Rev. C</span></div>
       <div class="circuit"><img src="img/krill-power-stage-blueprint.svg" width="1100" height="315" alt="Line drawing of the KRILL power stage: input capacitor, buck leg Q1 and Q2, a 4.7 µH inductor, boost leg Q3 and Q4, a 5 milliohm sense resistor, output filter, feedback divider and the motor-driver load"></div>
-      <p class="cap"><b>Fig. 0</b>The power stage I designed for the ORCA robots: two switch legs around one inductor hold the output steady above or below the battery. Full drawing with the controller in <a href="#fig-krill">Fig. 1</a>.</p>
+      <p class="cap"><b>Fig. 0</b>The power stage I designed for the ORCA robots: two switch legs around one inductor hold the output steady above or below the battery. Full drawing with the controller in <a href="#fig-krill">Fig. 2</a>.</p>
     <div class="index tb">
       <div><span class="label">Studying</span><b>B.Sc. Electrical + Electronic Engineering</b></div>
       <div><span class="label">Working on</span><b>Power stages &amp; robot hardware</b></div>
@@ -362,10 +388,11 @@
             <h3><a href="https://github.com/fgutep/ORCA-Board" target="_blank" rel="noopener">ORCA &amp; KRILL</a></h3>
             <p class="standfirst">Every robot project rebuilds its power circuit. We built one to keep.</p>
             <p><strong>ORCA</strong> (Open Robotics Control Architecture) is an open-hardware board pair for ROS 2 robots: a control board that runs as a native ROS 2 node over USB or Wi-Fi, and a power board that feeds it.</p>
-            <p><strong>I designed the power board, KRILL</strong> (Kinetic Robot Interface for LiPo Loads): a 4-layer, 2 oz copper four-switch buck-boost around an LM5175 controller (<a class="ref" href="#fig-krill">Fig. 1</a>). Two switch legs share one 4.7 µH inductor, so the output, set anywhere from 6.8 to 25 V, holds steady whether the 6–25.2 V pack sits above or below it. A current-mode loop running at 350 kHz senses the inductor current through a 5 mΩ shunt. I simulated it in LTspice across operating corners and routed it by hand in KiCad.</p>
+            <p><strong>I designed the power board, KRILL</strong> (Kinetic Robot Interface for LiPo Loads): a 4-layer, 2 oz copper four-switch buck-boost around an LM5175 controller (<a class="ref" href="#fig-krill">Fig. 2</a>). Two switch legs share one 4.7 µH inductor, so the output, set anywhere from 6.8 to 25 V, holds steady whether the 6–25.2 V pack sits above or below it. A current-mode loop running at 350 kHz senses the inductor current through a 5 mΩ shunt. I simulated it in LTspice across operating corners and routed it by hand in KiCad.</p>
             <p>On the bench it held 125 W at 25 V, ran 10 minutes at 5 A without cutting out, and drove two Faulhaber motors at 12 V while its input swept from 8 to 24 V. The control board (ESP32-S3, BNO085 IMU, servo drivers, CAN bus) was designed by the rest of the team.</p>
             <p class="byline">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a> and <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a> · MIT licensed</p>
           </div>
+          <div class="side">
           <ul class="facts">
             <li class="big"><b>92.5 %</b><span>peak efficiency, measured</span></li>
             <li class="big"><b>140 W</b><span>maximum nominal output</span></li>
@@ -374,15 +401,14 @@
             <li><span>Input</span><span>2S–6S LiPo</span></li>
             <li><span>Stack-up</span><span>4 layers, 2 oz</span></li>
           </ul>
+          <figure class="side-fig" id="fig-krill-board"><div class="frame"><button data-full="img/krill-board.webp"><img src="img/krill-board.webp" loading="lazy" width="1400" height="960" alt="Top view of the KRILL power board with XT60 connectors, inductor, MOSFETs and the LM5175 controller"></button></div><figcaption><b>Fig. 1</b>KRILL, assembled: four switches, one inductor, one controller.</figcaption></figure>
+          </div>
         </div>
-        <figure class="infig" id="fig-krill"><div class="sheet"><button data-full="img/krill-topology.svg" aria-label="Enlarge the KRILL topology diagram"><img src="img/krill-topology.svg" loading="lazy" width="1131" height="620" alt="Schematic of KRILL: input capacitor, buck leg Q1/Q2, 4.7 µH inductor, boost leg Q3/Q4, 5 milliohm current-sense resistor, output filter and feedback divider to the load; below, the LM5175 controller with gate drivers, current sensing, type II compensator and a PWM modulator that switches between buck, buck-boost and boost"></button></div><figcaption><b>Fig. 1</b>KRILL topology. Top: the four-switch power stage and output filter. Bottom: the LM5175 current-mode controller, whose modulator moves between buck, buck-boost and boost as the battery drains.</figcaption></figure>
+        <figure class="infig" id="fig-krill"><div class="sheet"><button data-full="img/krill-topology.svg" aria-label="Enlarge the KRILL topology diagram"><img src="img/krill-topology.svg" loading="lazy" width="1131" height="620" alt="Schematic of KRILL: input capacitor, buck leg Q1/Q2, 4.7 µH inductor, boost leg Q3/Q4, 5 milliohm current-sense resistor, output filter and feedback divider to the load; below, the LM5175 controller with gate drivers, current sensing, type II compensator and a PWM modulator that switches between buck, buck-boost and boost"></button></div><figcaption><b>Fig. 2</b>KRILL topology. Top: the four-switch power stage and output filter. Bottom: the LM5175 current-mode controller, whose modulator moves between buck, buck-boost and boost as the battery drains.</figcaption></figure>
         <div class="plates p-orca">
           <figure class="f1"><div class="frame"><video src="media/krill-promo.mp4" poster="img/krill-promo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="KRILL promo: the board holds a steady output while the battery voltage changes"></video></div><figcaption><b>Film</b>Input moves, output doesn't.</figcaption></figure>
-          <figure class="f2"><div class="frame"><button data-full="img/krill-board.webp"><img src="img/krill-board.webp" loading="lazy" width="1400" height="960" alt="Top view of the KRILL power board with XT60 connectors, inductor, MOSFETs and the LM5175 controller"></button></div><figcaption><b>Fig. 2</b>KRILL, assembled: four switches, one inductor, one controller.</figcaption></figure>
-          <div class="pair">
-            <figure class="f3"><div class="frame"><button data-full="img/orca-robot.webp"><img src="img/orca-robot.webp" loading="lazy" width="1280" height="960" alt="The stacked ORCA vision robot with a webcam on top"></button></div><figcaption><b>Fig. 3</b>The vision robot stack.</figcaption></figure>
+          <figure class="f3"><div class="frame"><button data-full="img/orca-robot.webp"><img src="img/orca-robot.webp" loading="lazy" width="1280" height="960" alt="The stacked ORCA vision robot with a webcam on top"></button></div><figcaption><b>Fig. 3</b>The vision robot stack.</figcaption></figure>
             <figure class="f4"><div class="frame"><button data-full="img/orca-power-assembled.webp"><img src="img/orca-power-assembled.webp" loading="lazy" width="1600" height="1200" alt="KRILL mounted on a blue 3D-printed robot base between two wheels, next to the battery"></button></div><figcaption><b>Fig. 4</b>KRILL on the robot base, battery above.</figcaption></figure>
-          </div>
           <figure class="film"><div class="frame"><video src="media/orca-promo.mp4" poster="img/orca-promo-poster.jpg" controls muted playsinline preload="none" aria-label="ORCA and KRILL project film"></video></div><figcaption><b>Film</b>ORCA + KRILL: the boards, the ROS 2 interface, the bench results and the robots they power.</figcaption></figure>
         </div>
       </article>
@@ -397,6 +423,7 @@
             <p>Telemetry streams over Wi-Fi to a live dashboard: in the clip, the IMU's acceleration updates in real time while the robot is driven.</p>
             <p class="byline">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a></p>
           </div>
+          <div class="side">
           <ul class="facts">
             <li><span>Microcontroller</span><span>ESP32</span></li>
             <li><span>Sensors</span><span>MPU6050, TCS34725</span></li>
@@ -404,11 +431,12 @@
             <li><span>Input</span><span>Gamepad (Bluepad32)</span></li>
             <li><span>Link</span><span>Wi-Fi telemetry</span></li>
           </ul>
+          <figure class="side-fig crop" id="fig-lv-lab"><div class="frame"><button data-full="img/limpiavidrios-lab.webp"><img src="img/limpiavidrios-lab.webp" loading="lazy" width="1225" height="919" alt="The team in a small lab full of tools and a whiteboard"></button></div><figcaption><b>Fig. 5</b>The team, late in the lab.</figcaption></figure>
+          </div>
         </div>
         <div class="plates p-lv">
           <figure class="f1"><div class="frame"><video src="media/limpiavidrios-demo.mp4" poster="img/limpiavidrios-demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Driving the robot with a gamepad while a laptop plots live IMU data"></video></div><figcaption><b>Film</b>Live IMU telemetry.</figcaption></figure>
-          <figure class="f2"><div class="frame"><button data-full="img/limpiavidrios-pcb.webp"><img src="img/limpiavidrios-pcb.webp" loading="lazy" width="689" height="919" alt="The robot's ESP32 carrier PCB; silkscreen reads 'If you can read this, you're too close'"></button></div><figcaption><b>Fig. 5</b>The carrier board. Read the silkscreen.</figcaption></figure>
-          <figure class="f3"><div class="frame"><button data-full="img/limpiavidrios-lab.webp"><img src="img/limpiavidrios-lab.webp" loading="lazy" width="1225" height="919" alt="The team in a small lab full of tools and a whiteboard"></button></div><figcaption><b>Fig. 6</b>The team, late in the lab.</figcaption></figure>
+          <figure class="f2"><div class="frame"><button data-full="img/limpiavidrios-pcb.webp"><img src="img/limpiavidrios-pcb.webp" loading="lazy" width="689" height="919" alt="The robot's ESP32 carrier PCB; silkscreen reads 'If you can read this, you're too close'"></button></div><figcaption><b>Fig. 6</b>The carrier board. Read the silkscreen.</figcaption></figure>
         </div>
       </article>
 
@@ -422,6 +450,7 @@
             <p>We emulated a 100 W module and tested it against two very different devices: a programmable electronic load and a commercial grid-tie microinverter running its own MPPT. Characterized on its own, the emulated curve follows the model through the knee to open circuit, landing 4.3 % below the model's maximum power (<a class="ref" href="#fig-pv-iv">Fig. 7</a>). Coupled to the microinverter over a full day, the three models become indistinguishable at the terminals and steady-state tracking reaches about 94 % (<a class="ref" href="#fig-pv-day">Fig. 8</a>). The lesson of the paper: a coupled metric describes the source and the device together, not the model.</p>
             <p class="byline">With <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a></p>
           </div>
+          <div class="side">
           <ul class="facts">
             <li class="big"><b>≈ 94 %</b><span>steady-state tracking, microinverter</span></li>
             <li><span>Source</span><span>EA-PS 10060-170</span></li>
@@ -430,10 +459,11 @@
             <li><span>Interfaces</span><span>SCPI, Modbus TCP</span></li>
             <li><span>Dashboard</span><span>Dash</span></li>
           </ul>
+          <figure class="side-fig" id="fig-pv-iv"><div class="frame"><button data-full="img/pv-iv-fidelity.webp"><img src="img/pv-iv-fidelity.webp" loading="lazy" width="970" height="748" alt="I-V curve at 1000 W per square metre and 25 degrees: the single-diode model curve with its MPP, and 79 measured points following it from about 17.5 V to open circuit near 24 V"></button></div><figcaption><b>Fig. 7</b>Isolated I-V fidelity at 1000 W/m² and 25 °C: single-diode model against 79 measured points.</figcaption></figure>
+          </div>
         </div>
         <div class="plates p-pv">
           <div class="stack">
-            <figure id="fig-pv-iv"><div class="frame"><button data-full="img/pv-iv-fidelity.webp"><img src="img/pv-iv-fidelity.webp" loading="lazy" width="970" height="748" alt="I-V curve at 1000 W per square metre and 25 degrees: the single-diode model curve with its MPP, and 79 measured points following it from about 17.5 V to open circuit near 24 V"></button></div><figcaption><b>Fig. 7</b>Isolated I-V fidelity at 1000 W/m² and 25 °C: single-diode model against 79 measured points.</figcaption></figure>
             <blockquote class="pull">“Every setpoint reconstructed from its environmental origin; every measurement followed to the SCADA record.”<cite>From the SPEC talk</cite></blockquote>
           </div>
           <figure id="fig-pv-day"><div class="frame"><button data-full="img/pv-inverter-day.webp"><img src="img/pv-inverter-day.webp" loading="lazy" width="989" height="1251" alt="Three stacked plots over hours 5 to 19: model setpoint as a step line and measured steady-state values as dots for power peaking near 57 W, current near 3 A, and voltage near 18 to 19 V"></button></div><figcaption><b>Fig. 8</b>A day in Cali on the grid-tie microinverter: setpoint against measured (a) power, (b) current and (c) voltage.</figcaption></figure>
@@ -446,24 +476,23 @@
           <div>
             <h3>RASTRO</h3>
             <p class="standfirst">If a motorcycle is stolen, its owner should be able to see where it is and stop it, without putting anyone at risk.</p>
-            <p>A tracking and immobilization device for motorcycles, built for the Electronics Workshop course. An ESP32 board with a 4G LTE modem and GNSS (LilyGO T-A7670) reports position, speed and battery over HTTPS. The owner follows the bike live on a web dashboard and can cut it remotely.</p>
-            <p>The cut is designed to be safe (<a class="ref" href="#fig-rastro">Fig. 10</a>). The command waits on the server and rides back on the tracker's next telemetry response, and the relay only opens once the bike is below 5 km/h. The relay state is kept in flash, so disconnecting the battery does not release the bike, and the tracker acknowledges a command only after it has acted on it.</p>
-            <p>Behind it sits a FastAPI backend with 15 endpoints: JWT for owners, and per-device API keys stored only as hashes. It is deployed on free tiers of Vercel and Neon Postgres. On real hardware with a prepaid SIM, the tracker reported over 4G and got a GNSS fix in about a minute under open sky.</p>
+            <p>A tracking and immobilization device for motorcycles, built for the Electronics Workshop course. A hidden 4G and GPS tracker reports where the bike is, how fast it is moving and how much battery it has left. The owner follows it live from any browser and can stop it remotely (<a class="ref" href="#fig-rastro">Fig. 10</a>).</p>
+            <p>The remote stop is designed to be safe. The bike is only cut once it is below 5 km/h, the tracker confirms to the owner after it has acted, and the bike stays stopped even if someone disconnects the battery.</p>
+            <p>We tested it on the street with a prepaid SIM: the tracker reported over 4G and got a GPS fix in about a minute under open sky.</p>
             <p class="byline">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a> and <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a></p>
           </div>
           <div class="side">
           <ul class="facts">
             <li class="big"><b>Best project</b><span>Electronic Engineering, Semana de la Innovación, Universidad de los Andes</span></li>
-            <li><span>Board</span><span>LilyGO T-A7670 (ESP32, 4G, GNSS)</span></li>
-            <li><span>Report cycle</span><span>15 s moving, 60 s parked</span></li>
+            <li><span>Tracking</span><span>Live, over 4G and GPS</span></li>
             <li><span>Safe cut</span><span>Only below 5 km/h</span></li>
-            <li><span>Backend</span><span>FastAPI, Postgres</span></li>
-            <li><span>Hosting</span><span>Vercel + Neon, free tier</span></li>
+            <li><span>Battery removed</span><span>Bike stays stopped</span></li>
+            <li><span>Access</span><span>Any browser</span></li>
           </ul>
-          <figure class="award-photo"><div class="frame"><button data-full="img/rastro-award.webp"><img src="img/rastro-award.webp" loading="lazy" width="899" height="1124" alt="Four people on stage holding certificates in front of the Semana de la Innovación screen at Universidad de los Andes"></button></div><figcaption><b>Fig. 9</b>Receiving the award at Semana de la Innovación.</figcaption></figure>
+          <figure class="award-photo"><div class="frame"><button data-full="img/rastro-award.webp"><img src="img/rastro-award.webp" loading="lazy" width="899" height="562" alt="Four people on stage holding certificates in front of the Semana de la Innovación screen at Universidad de los Andes"></button></div><figcaption><b>Fig. 9</b>Receiving the award at Semana de la Innovación.</figcaption></figure>
           </div>
         </div>
-        <figure class="infig" id="fig-rastro"><div class="sheet"><button data-full="img/rastro-immobilize.svg" aria-label="Enlarge the RASTRO command sequence"><img src="img/rastro-immobilize.svg" loading="lazy" width="608" height="446" alt="Sequence diagram between the owner dashboard, the FastAPI backend and the RASTRO tracker: the owner posts an immobilize command, the backend queues it, the tracker posts telemetry and receives the pending command in the response, cuts the relay only below 5 km/h and saves the state, then acknowledges; the dashboard polls and sees the bike as immobilized"></button></div><figcaption><b>Fig. 10</b>How a remote cut reaches the bike. The command rides on the tracker's own telemetry cycle, and the relay waits until the bike has stopped.</figcaption></figure>
+        <figure class="infig" id="fig-rastro"><div class="sheet"><button data-full="img/rastro-how-it-works.svg" aria-label="Enlarge the RASTRO overview"><img src="img/rastro-how-it-works.svg" loading="lazy" width="636" height="315" alt="How RASTRO works: a hidden tracker on the bike sends position, speed and battery to the RASTRO service, which shows a live map and status to the owner on a phone; the owner sends an order to immobilize, which reaches the bike; the bike is only stopped below 5 km/h, confirms to the owner, and stays stopped if the battery is disconnected"></button></div><figcaption><b>Fig. 10</b>How RASTRO works for its owner: the bike reports, the owner watches, and a remote stop waits until the bike is safe to stop.</figcaption></figure>
       </article>
 
       <article class="feature" id="ev">
@@ -473,9 +502,10 @@
             <h3>Charging a fleet with no one in charge</h3>
             <p class="standfirst">Ten cars, one transformer and no central coordinator. How close can they get to the optimum on their own?</p>
             <p>Each electric vehicle is modelled as a population in a generalized Nash equilibrium population game. A Lagrangian payoff mechanism puts a price on the shared transformer capacity, and each car revises its own charging schedule against that price, so no one solves the fleet's problem centrally.</p>
-            <p>We compared it with uncoordinated charging, centralized model predictive control (6-hour receding horizon) and the centralized optimum (a convex QP in CasADi + IPOPT) across three congestion scenarios. Left alone, the fleet blows through the transformer limit: in the evening-rush scenario 80 % of the cars arrive at 18:00 and demand peaks at 39 kW on a 22 kW limit (<a class="ref" href="#fig-ev">Fig. 11</a>). The distributed version, running online with the same 6-hour horizon as MPC, stays under the limit and lands within 5 % of the optimum, practically tied with centralized MPC (<a class="ref" href="#tab-ev">Table 1</a>).</p>
+            <p>We compared it with uncoordinated charging, centralized model predictive control (6-hour receding horizon) and the centralized optimum (a convex QP in CasADi + IPOPT) across three congestion scenarios. Left alone, the fleet blows through the transformer limit: in the evening-rush scenario 80 % of the cars arrive at 18:00 and demand peaks at 39 kW on a 22 kW limit (<a class="ref" href="#fig-ev-peaks">Fig. 11</a>, <a class="ref" href="#fig-ev">Fig. 12</a>). The distributed version, running online with the same 6-hour horizon as MPC, stays under the limit and lands within 5 % of the optimum, practically tied with centralized MPC (<a class="ref" href="#tab-ev">Table 1</a>).</p>
             <p class="byline">With Juan José Rincón Perico · built on the <em>popgames</em> toolbox</p>
           </div>
+          <div class="side">
           <ul class="facts">
             <li class="big"><b>&lt; 5 %</b><span>above the centralized optimum, distributed and online</span></li>
             <li><span>Fleet</span><span>10 EVs, 3–7.4 kW chargers</span></li>
@@ -483,6 +513,8 @@
             <li><span>Baselines</span><span>Uncoordinated, MPC, optimum</span></li>
             <li><span>Tools</span><span>Python, CasADi, IPOPT</span></li>
           </ul>
+          <figure class="side-fig" id="fig-ev-peaks"><div class="sheet pk-sheet"><div class="ev-legend"><span><i style="border-color:#c2611f"></i>Uncoordinated</span><span><i style="border-color:#2a5ea3"></i>Distributed</span><span><i class="cap"></i>Limit</span></div><div class="pk"><div class="pk-h"><b>S1</b> · 15 kW limit</div><div class="pk-bars" style="--limf:0.3750"><div class="pk-bar u" style="width:64.5%"></div><span class="pk-v">25.8 kW</span><div class="pk-bar d" style="width:37.5%"></div><span class="pk-v">15.0 kW</span><i class="pk-lim" aria-hidden="true"></i></div></div><div class="pk"><div class="pk-h"><b>S2</b> · 22 kW limit</div><div class="pk-bars" style="--limf:0.5500"><div class="pk-bar u" style="width:97.8%"></div><span class="pk-v">39.1 kW</span><div class="pk-bar d" style="width:54.0%"></div><span class="pk-v">21.6 kW</span><i class="pk-lim" aria-hidden="true"></i></div></div><div class="pk"><div class="pk-h"><b>S3</b> · 12 kW limit</div><div class="pk-bars" style="--limf:0.3000"><div class="pk-bar u" style="width:61.3%"></div><span class="pk-v">24.5 kW</span><div class="pk-bar d" style="width:30.0%"></div><span class="pk-v">12.0 kW</span><i class="pk-lim" aria-hidden="true"></i></div></div><div class="pk-axis"><span>0</span><span>20</span><span>40 kW</span></div></div><figcaption><b>Fig. 11</b>Peak fleet demand in each scenario against the transformer limit.</figcaption></figure>
+          </div>
         </div>
         <figure class="infig" id="fig-ev">
           <div class="sheet ev-chart">
@@ -490,7 +522,7 @@
             <div class="ev-panels" id="ev-panels"></div>
             <div class="ev-tip" id="ev-tip" role="status"></div>
           </div>
-          <figcaption><b>Fig. 11</b>Total fleet charging power over the day in the three scenarios (kW). Hover or tap a panel to read each hour.</figcaption>
+          <figcaption><b>Fig. 12</b>Total fleet charging power over the day in the three scenarios (kW). Hover or tap a panel to read each hour.</figcaption>
         </figure>
         <div class="infig" id="tab-ev" style="margin-top:8px">
           <table class="gap">
