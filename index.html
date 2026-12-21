@@ -119,13 +119,17 @@
   .pull cite { display: block; font: 600 11px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); font-style: normal; margin-top: 14px; font-variation-settings: "wdth" 100; }
 
   /* Briefs */
-  .briefs { display: grid; grid-template-columns: minmax(0, 640px); padding-left: 160px; margin-top: 40px; }
-  .brief { padding: 28px 28px 0 0; }
-  .brief + .brief { padding-left: 28px; border-left: 1px solid var(--rule); }
-  .brief h4 { font: 400 28px/1.1 var(--serif); letter-spacing: -.02em; margin: 10px 0 10px; font-variation-settings: "wdth" 80; }
-  .brief h4 a { text-decoration: none; }
-  .brief p { margin: 0 0 10px; font-size: 15.5px; color: var(--ink-2); }
-  .brief .label.red { color: var(--blue-2); }
+  .more-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-top: 72px; border-bottom: 1px solid var(--ink); padding-bottom: 14px; }
+  .more-head h3 { font: 300 clamp(30px, 3.6vw, 44px)/1 var(--serif); font-variation-settings: "wdth" 80; letter-spacing: -.03em; margin: 0; }
+  .more-head h3 em { color: var(--blue-2); }
+  .more { display: grid; grid-template-columns: 1fr 1fr; }
+  .mp { padding: 30px 40px 34px 0; border-bottom: 1px solid var(--rule); }
+  .mp:nth-child(even) { padding: 30px 0 34px 40px; border-left: 1px solid var(--rule); }
+  .mp h4 { font: 400 28px/1.12 var(--serif); font-variation-settings: "wdth" 80; letter-spacing: -.02em; margin: 10px 0 14px; }
+  .mp h4 a { text-decoration: none; }
+  .mp p { margin: 0; font-size: 15.5px; color: var(--ink-2); max-width: 56ch; }
+  .mp .mp-k { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px; font-size: 14px; color: var(--ink-3); }
+  .mp .mp-k b { font: 300 32px/1 var(--serif); font-variation-settings: "wdth" 80; color: var(--blue-2); letter-spacing: -.02em; white-space: nowrap; }
 
   /* In-text figures */
   .infig { grid-column: 2; margin: 44px 0 0; }
@@ -354,8 +358,8 @@
   @media (max-width: 980px) {
     .hero .wrap, .feature .deck, .story { grid-template-columns: 1fr; gap: 36px; }
     .hero .frame-dim { max-width: 380px; }
-    .briefs, .skills { grid-template-columns: 1fr; } .briefs { padding-left: 0; }
-    .brief + .brief, .skill + .skill { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); margin-top: 24px; }
+    .more, .skills { grid-template-columns: 1fr; } .mp, .mp:nth-child(even) { padding: 26px 0 28px; border-left: 0; }
+    .skill + .skill { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); margin-top: 24px; }
   }
   @media (max-width: 720px) {
     body { font-size: 16px; }
@@ -392,6 +396,7 @@
       <a href="#community">Community</a>
       <a class="opt" href="#skills">Toolkit</a>
       <a href="#contact">Contact</a>
+      <a href="Luis-Aristizabal-CV.pdf">CV</a>
     </nav>
   </div>
 </header>
@@ -403,7 +408,7 @@
         <span class="label">Electrical &amp; Electronic Engineering · Universidad de los Andes</span>
         <h1>Power electronics, <em>built and measured.</em></h1>
         <p class="lede">I design converters, firmware and the controllers that coordinate them, and I don't call a design finished until it has been measured against real hardware or a theoretical benchmark.</p>
-        <p class="acts"><a class="act" href="#work">See the measured work</a><a class="act" href="#contact">Get in touch</a></p>
+        <p class="acts"><a class="act" href="#work">See the measured work</a><a class="act" href="Luis-Aristizabal-CV.pdf" download>Download CV</a><a class="act" href="#contact">Get in touch</a></p>
       </div>
       <figure class="frame-dim">
         <span class="tag" aria-hidden="true">DETAIL A</span>
@@ -465,41 +470,14 @@
       </article>
 
       <article class="feature">
-        <div class="n">Embedded robot</div>
-        <div class="deck" style="--deck-min:430px">
-          <div>
-            <h3><a href="https://github.com/fgutep/limpiaVidrios" target="_blank" rel="noopener">limpiaVidrios</a></h3>
-            <p class="standfirst">A window-cleaning robot, a gamepad, and a dashboard that never stops plotting.</p>
-            <p>The robot is governed by a motor state machine. It reads a TCS34725 colour sensor and an MPU6050 IMU for orientation, shows battery level on NeoPixels, and is driven from a gamepad over Bluepad32.</p>
-            <p>Telemetry streams over Wi-Fi to a live dashboard: in the clip, the IMU's acceleration updates in real time while the robot is driven.</p>
-            <p class="byline">With <a href="https://github.com/fgutep" target="_blank" rel="noopener">Felipe Gutiérrez</a></p>
-          </div>
-          <div class="side fill">
-          <ul class="facts">
-            <li><span>Microcontroller</span><span>ESP32</span></li>
-            <li><span>Sensors</span><span>MPU6050, TCS34725</span></li>
-            <li><span>Control</span><span>Motor state machine</span></li>
-            <li><span>Input</span><span>Gamepad (Bluepad32)</span></li>
-            <li><span>Link</span><span>Wi-Fi telemetry</span></li>
-          </ul>
-          <figure class="side-fig crop fill-fig" id="fig-lv-lab"><div class="frame"><button data-full="img/limpiavidrios-lab.webp"><img src="img/limpiavidrios-lab.webp" loading="lazy" width="1225" height="919" alt="The team in a small lab full of tools and a whiteboard"></button></div><figcaption><b>Fig. 5</b>The team, late in the lab.</figcaption></figure>
-          </div>
-        </div>
-        <div class="plates p-lv">
-          <figure class="f1"><div class="frame"><video src="media/limpiavidrios-demo.mp4" poster="img/limpiavidrios-demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Driving the robot with a gamepad while a laptop plots live IMU data"></video></div><figcaption><b>Film</b>Live IMU telemetry.</figcaption></figure>
-          <figure class="f2"><div class="frame"><button data-full="img/limpiavidrios-pcb.webp"><img src="img/limpiavidrios-pcb.webp" loading="lazy" width="689" height="919" alt="The robot's ESP32 carrier PCB; silkscreen reads 'If you can read this, you're too close'"></button></div><figcaption><b>Fig. 6</b>The carrier board. Read the silkscreen.</figcaption></figure>
-        </div>
-      </article>
-
-      <article class="feature">
         <div class="n">Research · IEEE SPEC</div>
         <div class="deck">
           <div>
             <h3><a href="https://github.com/laristizabal1/PV-Emulator" target="_blank" rel="noopener">PV Array Emulator</a></h3>
             <p class="standfirst">When you test a power device on an emulator, does the result describe the device or the emulator?</p>
             <p>A traceable photovoltaic array emulator built around a programmable DC power supply (EA-PS 10060-170) and controlled from Python. It pulls georeferenced climate data (NASA POWER API), estimates irradiance and cell temperature, and computes the I-V curve with one of three models chosen at run time: simplified, single-diode or two-diode. An optional Modbus TCP bridge hands every measurement to a SCADA system.</p>
-            <p>We emulated a 100 W module and tested it against two very different devices: a programmable electronic load and a commercial grid-tie microinverter running its own MPPT. Characterized on its own, the emulated curve follows the model through the knee to open circuit, landing 4.3 % below the model's maximum power (<a class="ref" href="#fig-pv-iv">Fig. 7</a>). Coupled to the microinverter over a full day, the three models become indistinguishable at the terminals and steady-state tracking reaches about 94 % (<a class="ref" href="#fig-pv-day">Fig. 8</a>). The lesson of the paper: a coupled metric describes the source and the device together, not the model.</p>
-            <p class="byline">With <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a></p>
+            <p>We emulated a 100 W module and tested it against two very different devices: a programmable electronic load and a commercial grid-tie microinverter running its own MPPT. Characterized on its own, the emulated curve follows the model through the knee to open circuit, landing 4.3 % below the model's maximum power (<a class="ref" href="#fig-pv-iv">Fig. 5</a>). Coupled to the microinverter over a full day, the three models become indistinguishable at the terminals and steady-state tracking reaches about 94 % (<a class="ref" href="#fig-pv-day">Fig. 6</a>). The lesson of the paper: a coupled metric describes the source and the device together, not the model.</p>
+            <p class="byline">With <a href="https://github.com/JuanAngulo1" target="_blank" rel="noopener">Juan Angulo</a> and S. Fonseca · First-author paper, IEEE SPEC 2026, Cartagena · IEEE Xplore link coming</p>
           </div>
           <div class="side">
           <ul class="facts">
@@ -510,12 +488,55 @@
             <li><span>Interfaces</span><span>SCPI, Modbus TCP</span></li>
             <li><span>Dashboard</span><span>Dash</span></li>
           </ul>
-          <figure class="side-fig" id="fig-pv-iv"><div class="frame"><button data-full="img/pv-iv-fidelity.webp"><img src="img/pv-iv-fidelity.webp" loading="lazy" width="970" height="748" alt="I-V curve at 1000 W per square metre and 25 degrees: the single-diode model curve with its MPP, and 79 measured points following it from about 17.5 V to open circuit near 24 V"></button></div><figcaption><b>Fig. 7</b>Isolated I-V fidelity at 1000 W/m² and 25 °C: single-diode model against 79 measured points.</figcaption></figure>
+          <figure class="side-fig" id="fig-pv-iv"><div class="frame"><button data-full="img/pv-iv-fidelity.webp"><img src="img/pv-iv-fidelity.webp" loading="lazy" width="970" height="748" alt="I-V curve at 1000 W per square metre and 25 degrees: the single-diode model curve with its MPP, and 79 measured points following it from about 17.5 V to open circuit near 24 V"></button></div><figcaption><b>Fig. 5</b>Isolated I-V fidelity at 1000 W/m² and 25 °C: single-diode model against 79 measured points.</figcaption></figure>
           </div>
         </div>
         <div class="plates row p-pv">
           <div class="quote-panel grid-bp"><blockquote class="pull">“Every setpoint reconstructed from its environmental origin; every measurement followed to the SCADA record.”<cite>From the SPEC talk</cite></blockquote></div>
-          <figure id="fig-pv-day" style="--ar:0.7906"><div class="frame"><button data-full="img/pv-inverter-day.webp"><img src="img/pv-inverter-day.webp" loading="lazy" width="989" height="1251" alt="Three stacked plots over hours 5 to 19: model setpoint as a step line and measured steady-state values as dots for power peaking near 57 W, current near 3 A, and voltage near 18 to 19 V"></button></div><figcaption><b>Fig. 8</b>A day in Cali on the grid-tie microinverter: setpoint against measured (a) power, (b) current and (c) voltage.</figcaption></figure>
+          <figure id="fig-pv-day" style="--ar:0.7906"><div class="frame"><button data-full="img/pv-inverter-day.webp"><img src="img/pv-inverter-day.webp" loading="lazy" width="989" height="1251" alt="Three stacked plots over hours 5 to 19: model setpoint as a step line and measured steady-state values as dots for power peaking near 57 W, current near 3 A, and voltage near 18 to 19 V"></button></div><figcaption><b>Fig. 6</b>A day in Cali on the grid-tie microinverter: setpoint against measured (a) power, (b) current and (c) voltage.</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="feature" id="ev">
+        <div class="n">Optimization</div>
+        <div class="deck">
+          <div>
+            <h3>Charging a fleet with no one in charge</h3>
+            <p class="standfirst">Ten cars, one transformer and no central coordinator. How close can they get to the optimum on their own?</p>
+            <p>Each electric vehicle is modelled as a population in a generalized Nash equilibrium population game. A Lagrangian payoff mechanism puts a price on the shared transformer capacity, and each car revises its own charging schedule against that price, so no one solves the fleet's problem centrally.</p>
+            <p>We compared it with uncoordinated charging, centralized model predictive control (6-hour receding horizon) and the centralized optimum (a convex QP in CasADi + IPOPT) across three congestion scenarios. Left alone, the fleet blows through the transformer limit: in the evening-rush scenario 80 % of the cars arrive at 18:00 and demand peaks at 39 kW on a 22 kW limit (<a class="ref" href="#fig-ev-peaks">Fig. 7</a>, <a class="ref" href="#fig-ev">Fig. 8</a>). The distributed version, running online with the same 6-hour horizon as MPC, stays under the limit and lands within 5 % of the optimum, practically tied with centralized MPC (<a class="ref" href="#tab-ev">Table 1</a>).</p>
+            <p class="byline">With Juan José Rincón Perico · built on the <em>popgames</em> toolbox</p>
+          </div>
+          <div class="side fill">
+          <ul class="facts">
+            <li class="big"><b>&lt; 5 %</b><span>above the centralized optimum, distributed and online</span></li>
+            <li><span>Fleet</span><span>10 EVs, 3–7.4 kW chargers</span></li>
+            <li><span>Horizon</span><span>24 h, hourly slots</span></li>
+            <li><span>Baselines</span><span>Uncoordinated, MPC, optimum</span></li>
+            <li><span>Tools</span><span>Python, CasADi, IPOPT</span></li>
+          </ul>
+          <figure class="side-fig fill-fig" id="fig-ev-peaks"><div class="sheet pk-sheet"><div class="ev-legend"><span><i style="border-color:#c2611f"></i>Uncoordinated</span><span><i style="border-color:#2a5ea3"></i>Distributed</span><span><i class="cap"></i>Limit</span></div><div class="pk"><div class="pk-h"><b>S1</b> · 15 kW limit</div><div class="pk-bars" style="--limf:0.3750"><div class="pk-bar u" style="width:64.5%"></div><span class="pk-v">25.8 kW</span><div class="pk-bar d" style="width:37.5%"></div><span class="pk-v">15.0 kW</span><i class="pk-lim" aria-hidden="true"></i></div></div><div class="pk"><div class="pk-h"><b>S2</b> · 22 kW limit</div><div class="pk-bars" style="--limf:0.5500"><div class="pk-bar u" style="width:97.8%"></div><span class="pk-v">39.1 kW</span><div class="pk-bar d" style="width:54.0%"></div><span class="pk-v">21.6 kW</span><i class="pk-lim" aria-hidden="true"></i></div></div><div class="pk"><div class="pk-h"><b>S3</b> · 12 kW limit</div><div class="pk-bars" style="--limf:0.3000"><div class="pk-bar u" style="width:61.3%"></div><span class="pk-v">24.5 kW</span><div class="pk-bar d" style="width:30.0%"></div><span class="pk-v">12.0 kW</span><i class="pk-lim" aria-hidden="true"></i></div></div><div class="pk-axis"><span>0</span><span>20</span><span>40 kW</span></div></div><figcaption><b>Fig. 7</b>Peak fleet demand in each scenario against the transformer limit.</figcaption></figure>
+          </div>
+        </div>
+        <figure class="infig" id="fig-ev">
+          <div class="sheet ev-chart">
+            <div class="ev-legend"><span><i style="border-color:#c2611f"></i>Uncoordinated</span><span><i style="border-color:#2a5ea3"></i>Distributed, online (H = 6 h)</span><span><i class="cap"></i>Transformer limit</span></div>
+            <div class="ev-panels" id="ev-panels"></div>
+            <div class="ev-tip" id="ev-tip" role="status"></div>
+          </div>
+          <figcaption><b>Fig. 8</b>Total fleet charging power over the day in the three scenarios (kW). Hover or tap a panel to read each hour.</figcaption>
+        </figure>
+        <div class="infig" id="tab-ev" style="margin-top:8px">
+          <table class="gap">
+            <caption><b>Table 1</b>Cost above the centralized optimum. "≈ 0" means under 0.01 %.</caption>
+            <thead><tr><th>Method</th><th>S1 · 15 kW</th><th>S2 · 22 kW</th><th>S3 · 12 kW</th></tr></thead>
+            <tbody>
+              <tr><td>Uncoordinated</td><td>76.7 %</td><td>65.4 %</td><td>63.2 %</td></tr>
+              <tr><td>Centralized MPC (H = 6 h)</td><td>4.92 %</td><td>≈ 0</td><td>3.80 %</td></tr>
+              <tr class="me"><td>Distributed, online (H = 6 h)</td><td>4.95 %</td><td>≈ 0</td><td>3.81 %</td></tr>
+              <tr class="me"><td>Distributed, offline</td><td>≈ 0</td><td>≈ 0</td><td>≈ 0</td></tr>
+            </tbody>
+          </table>
         </div>
       </article>
 
@@ -544,54 +565,31 @@
         <figure class="infig" id="fig-rastro"><div class="sheet"><button data-full="img/rastro-how-it-works.svg" aria-label="Enlarge the RASTRO overview"><img src="img/rastro-how-it-works.svg" loading="lazy" width="636" height="315" alt="How RASTRO works: a hidden tracker on the bike sends position, speed and battery to the RASTRO service, which shows a live map and status to the owner on a phone; the owner sends an order to immobilize, which reaches the bike; the bike is only stopped below 5 km/h, confirms to the owner, and stays stopped if the battery is disconnected"></button></div><figcaption><b>Fig. 10</b>How RASTRO works for its owner: the bike reports, the owner watches, and a remote stop waits until the bike is safe to stop.</figcaption></figure>
       </article>
 
-      <article class="feature" id="ev">
-        <div class="n">Optimization</div>
-        <div class="deck">
-          <div>
-            <h3>Charging a fleet with no one in charge</h3>
-            <p class="standfirst">Ten cars, one transformer and no central coordinator. How close can they get to the optimum on their own?</p>
-            <p>Each electric vehicle is modelled as a population in a generalized Nash equilibrium population game. A Lagrangian payoff mechanism puts a price on the shared transformer capacity, and each car revises its own charging schedule against that price, so no one solves the fleet's problem centrally.</p>
-            <p>We compared it with uncoordinated charging, centralized model predictive control (6-hour receding horizon) and the centralized optimum (a convex QP in CasADi + IPOPT) across three congestion scenarios. Left alone, the fleet blows through the transformer limit: in the evening-rush scenario 80 % of the cars arrive at 18:00 and demand peaks at 39 kW on a 22 kW limit (<a class="ref" href="#fig-ev-peaks">Fig. 11</a>, <a class="ref" href="#fig-ev">Fig. 12</a>). The distributed version, running online with the same 6-hour horizon as MPC, stays under the limit and lands within 5 % of the optimum, practically tied with centralized MPC (<a class="ref" href="#tab-ev">Table 1</a>).</p>
-            <p class="byline">With Juan José Rincón Perico · built on the <em>popgames</em> toolbox</p>
-          </div>
-          <div class="side fill">
-          <ul class="facts">
-            <li class="big"><b>&lt; 5 %</b><span>above the centralized optimum, distributed and online</span></li>
-            <li><span>Fleet</span><span>10 EVs, 3–7.4 kW chargers</span></li>
-            <li><span>Horizon</span><span>24 h, hourly slots</span></li>
-            <li><span>Baselines</span><span>Uncoordinated, MPC, optimum</span></li>
-            <li><span>Tools</span><span>Python, CasADi, IPOPT</span></li>
-          </ul>
-          <figure class="side-fig fill-fig" id="fig-ev-peaks"><div class="sheet pk-sheet"><div class="ev-legend"><span><i style="border-color:#c2611f"></i>Uncoordinated</span><span><i style="border-color:#2a5ea3"></i>Distributed</span><span><i class="cap"></i>Limit</span></div><div class="pk"><div class="pk-h"><b>S1</b> · 15 kW limit</div><div class="pk-bars" style="--limf:0.3750"><div class="pk-bar u" style="width:64.5%"></div><span class="pk-v">25.8 kW</span><div class="pk-bar d" style="width:37.5%"></div><span class="pk-v">15.0 kW</span><i class="pk-lim" aria-hidden="true"></i></div></div><div class="pk"><div class="pk-h"><b>S2</b> · 22 kW limit</div><div class="pk-bars" style="--limf:0.5500"><div class="pk-bar u" style="width:97.8%"></div><span class="pk-v">39.1 kW</span><div class="pk-bar d" style="width:54.0%"></div><span class="pk-v">21.6 kW</span><i class="pk-lim" aria-hidden="true"></i></div></div><div class="pk"><div class="pk-h"><b>S3</b> · 12 kW limit</div><div class="pk-bars" style="--limf:0.3000"><div class="pk-bar u" style="width:61.3%"></div><span class="pk-v">24.5 kW</span><div class="pk-bar d" style="width:30.0%"></div><span class="pk-v">12.0 kW</span><i class="pk-lim" aria-hidden="true"></i></div></div><div class="pk-axis"><span>0</span><span>20</span><span>40 kW</span></div></div><figcaption><b>Fig. 11</b>Peak fleet demand in each scenario against the transformer limit.</figcaption></figure>
-          </div>
+      <div class="more-head"><h3>More <em>projects</em></h3><span class="label">Course and team work</span></div>
+      <div class="more">
+        <div class="mp">
+          <span class="label">Embedded robot · with Felipe Gutiérrez</span>
+          <h4><a href="https://github.com/fgutep/limpiaVidrios" target="_blank" rel="noopener">limpiaVidrios</a></h4>
+          <p class="mp-k"><b>ESP32</b> live IMU telemetry over Wi-Fi</p>
+          <p>A window-cleaning robot run by a motor state machine, with a colour sensor and an IMU, driven from a gamepad over Bluepad32 while a dashboard plots its data.</p>
         </div>
-        <figure class="infig" id="fig-ev">
-          <div class="sheet ev-chart">
-            <div class="ev-legend"><span><i style="border-color:#c2611f"></i>Uncoordinated</span><span><i style="border-color:#2a5ea3"></i>Distributed, online (H = 6 h)</span><span><i class="cap"></i>Transformer limit</span></div>
-            <div class="ev-panels" id="ev-panels"></div>
-            <div class="ev-tip" id="ev-tip" role="status"></div>
-          </div>
-          <figcaption><b>Fig. 12</b>Total fleet charging power over the day in the three scenarios (kW). Hover or tap a panel to read each hour.</figcaption>
-        </figure>
-        <div class="infig" id="tab-ev" style="margin-top:8px">
-          <table class="gap">
-            <caption><b>Table 1</b>Cost above the centralized optimum. "≈ 0" means under 0.01 %.</caption>
-            <thead><tr><th>Method</th><th>S1 · 15 kW</th><th>S2 · 22 kW</th><th>S3 · 12 kW</th></tr></thead>
-            <tbody>
-              <tr><td>Uncoordinated</td><td>76.7 %</td><td>65.4 %</td><td>63.2 %</td></tr>
-              <tr><td>Centralized MPC (H = 6 h)</td><td>4.92 %</td><td>≈ 0</td><td>3.80 %</td></tr>
-              <tr class="me"><td>Distributed, online (H = 6 h)</td><td>4.95 %</td><td>≈ 0</td><td>3.81 %</td></tr>
-              <tr class="me"><td>Distributed, offline</td><td>≈ 0</td><td>≈ 0</td><td>≈ 0</td></tr>
-            </tbody>
-          </table>
+        <div class="mp">
+          <span class="label">Electromobility · with A. Méndez, A. Villa and F. Silva</span>
+          <h4>An electric car, read from its own CAN bus</h4>
+          <p class="mp-k"><b>139 Wh/km</b> over a mountain round trip</p>
+          <p>A Mitsubishi i-MiEV on the road to Choachí (632 m climb): motor torque decoded from the raw CAN log and checked against dynamometer tests, then a full energy balance. Drivetrain efficiency: 86 % in traction, 82 % in regeneration.</p>
         </div>
-      </article>
-
-      <div class="briefs">
-        <div class="brief">
-          <span class="label">Also · Embedded</span>
+        <div class="mp">
+          <span class="label">Energy optimization · with S. Moya and Y. Azcárate</span>
+          <h4>How much reservoir does pumped hydro need?</h4>
+          <p class="mp-k"><b>~75 %</b> of the storage value from a quarter of the reservoir</p>
+          <p>Hourly optimal dispatch of PV, wind and four reversible pumped-storage units over 36 scenarios of reservoir size and PV power. At 1,720 MW of PV, curtailment is set by pump power and export, not by volume.</p>
+        </div>
+        <div class="mp">
+          <span class="label">Wearable · team project</span>
           <h4><a href="https://github.com/fg-edu-tep/MENTORU" target="_blank" rel="noopener">MENTORU</a></h4>
-          <p>Distributed ESP32 biometric monitoring: wearables broadcast physiological and motion signals over a custom ESP-NOW protocol to a receiver serving live JSON over HTTP.</p>
+          <p class="mp-k"><b>4 sensors</b> and it keeps working if any is missing</p>
+          <p>A posture-correction wearable on XIAO ESP32-S3/C6: tilt, pulse, skin response and temperature, with OLED and buzzer feedback, BLE and a Wi-Fi captive portal.</p>
         </div>
       </div>
     </div>
@@ -599,12 +597,12 @@
 
   <section id="community" class="community grid-bp">
     <div class="wrap">
-      <div class="s-head"><h2>Community &amp; <em>leadership</em></h2><span class="label">IEEE PES</span></div>
+      <div class="s-head"><h2>Community &amp; <em>leadership</em></h2><span class="label">Vice Chair, IEEE PES Uniandes</span></div>
 
       <div class="story">
         <div class="head"><div><span class="label">IEEE PES · Uniandes student chapter</span>
           <h3>Bringing the power sector to campus</h3></div>
-          <p>Industry talks, technical visits and info sessions with the Power &amp; Energy Society chapter, including joint activities with the Power Electronics Society chapter.</p></div>
+          <p>As Vice Chair of the Power &amp; Energy Society chapter (Treasurer before that): industry talks, technical visits and info sessions, joint activities with the Power Electronics Society chapter, and organizing the PEPQA 2025 Energy Congress.</p></div>
         <div class="plates row">
           <figure style="--ar:1.3333"><div class="frame"><button data-full="img/pes-abb-talk.webp"><img src="img/pes-abb-talk.webp" loading="lazy" width="1600" height="1200" alt="Group photo after an ABB talk on digital substations"></button></div><figcaption>After an industry talk on digital substations.</figcaption></figure>
           <figure style="--ar:1.3289"><div class="frame"><button data-full="img/pes-plant-visit.webp"><img src="img/pes-plant-visit.webp" loading="lazy" width="1600" height="1204" alt="Chapter members in hard hats inside a power plant turbine hall"></button></div><figcaption>A technical visit to a power plant.</figcaption></figure>
@@ -625,7 +623,7 @@
       <div class="story">
         <div class="head"><div><span class="label">IEEE SPEC</span>
           <h3>Presenting the work</h3></div>
-          <p>I presented the PV emulator at IEEE SPEC, then met the engineers and students who make up the region's power community.</p></div>
+          <p>I presented the PV emulator paper at IEEE SPEC 2026 in Cartagena with an IEEE Student Travel Grant, then met the engineers and students who make up the region's power community.</p></div>
         <div class="plates row">
           <figure style="--ar:1.3333"><div class="frame"><button data-full="img/spec-group.webp"><img src="img/spec-group.webp" loading="lazy" width="1280" height="960" alt="Large group photo of IEEE SPEC participants"></button></div><figcaption>SPEC participants.</figcaption></figure>
           <figure style="--ar:1.5038"><div class="frame"><button data-full="img/spec-talk.webp"><img src="img/spec-talk.webp" loading="lazy" width="1600" height="1064" alt="Luis speaking into a microphone"></button></div><figcaption>On stage.</figcaption></figure>
@@ -655,6 +653,7 @@
         <a href="mailto:luis0415angelco@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/luis-angel-aristizabal-correa-09015a359/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/laristizabal1" target="_blank" rel="noopener">GitHub</a>
+        <a href="Luis-Aristizabal-CV.pdf">CV (PDF)</a>
       </div>
     </div>
   </section>
